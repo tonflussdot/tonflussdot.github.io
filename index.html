@@ -248,6 +248,19 @@ footer a{border-bottom:1px solid var(--line2)}
   .night-track{height:auto}.night-stick{position:static;height:auto;padding:80px 0}
   .beats{min-height:0}.beat{position:static;opacity:1;transform:none;margin-bottom:40px}
 }
+
+/* Echte App-Ansicht */
+.shot{padding:0 0 clamp(72px,9vw,112px)}
+.appwin{border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#f5f3ef;box-shadow:0 60px 120px -50px rgba(0,0,0,.9),0 0 0 6px rgba(255,255,255,.03)}
+.appbar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#e9e6e0;border-bottom:1px solid #d8d4cc;font:600 13px var(--font);color:#55524c}
+.appbar i{width:11px;height:11px;border-radius:50%;background:#cfcac1}
+.appbar span{margin-left:10px}
+.appwin img{display:block;width:100%;height:auto}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.note{display:flex;gap:14px;align-items:flex-start;color:var(--mut);font-size:15.5px}
+.note b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.note .num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc);font:700 13px var(--font)}
+@media (max-width:1000px){.notes{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"TonFluss","operatingSystem":"Windows 10, Windows 11","applicationCategory":"MultimediaApplication","description":"Lokale KI-Sprachausgabe mit 300+ kommerziell nutzbaren Stimmen für Texte bis 10 Stunden.","offers":{"@type":"Offer","price":"89","priceCurrency":"EUR","url":"https://tonfluss.gumroad.com/l/tonfluss"}}
@@ -290,6 +303,17 @@ footer a{border-bottom:1px solid var(--line2)}
     </div>
   </div>
 </div></header>
+
+<section class="shot" aria-label="So sieht TonFluss aus"><div class="wrap">
+  <div class="head center rv"><span class="kicker">Echte Ansicht der App</span><h2>So sieht TonFluss aus</h2><p class="lead">Keine Kommandozeile, kein Technik-Wissen: Text einfügen, Stimme wählen, starten. Die Vorabprüfung zeigt vorher, wie lang das Audio wird.</p></div>
+  <div class="appwin rv"><div class="appbar"><i></i><i></i><i></i><span>TonFluss · Neues Voiceover</span></div>
+    <img src="img/app-neues-voiceover.webp" width="1920" height="1200" loading="lazy" alt="TonFluss-Fenster „Neues Voiceover“: Projektname, Stimmenauswahl, Skript mit Emotions-Markierungen, Regler für Tempo, Pausen und Lautheit sowie die Vorabprüfung mit Blöcken, Audiolänge und Rechenzeit."></div>
+  <div class="notes">
+    <div class="note rv"><span class="num">1</span><div><b>Emotionen per Klick</b>Ruhig, staunend, geheimnisvoll – Markierung an der Cursorstelle einfügen.</div></div>
+    <div class="note rv"><span class="num">2</span><div><b>Feinregler für die Sprechweise</b>Tempo, Pausenlänge, Ausdruck und Lautheit für YouTube oder Hörbuch.</div></div>
+    <div class="note rv"><span class="num">3</span><div><b>Vorabprüfung</b>Blöcke, Audiolänge und Platzbedarf, bevor du startest.</div></div>
+  </div>
+</div></section>
 
 <section id="stimmen" class="alt"><div class="wrap">
   <div class="head rv"><span class="kicker">Hörproben</span><h2>Hör dir die Stimmen an</h2><p class="lead">Unbearbeitete Ausgaben direkt aus TonFluss. Eine kleine Auswahl – im Paket stecken über 300 Stimmen.</p></div>
