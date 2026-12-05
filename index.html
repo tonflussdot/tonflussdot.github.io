@@ -251,12 +251,26 @@ footer a{border-bottom:1px solid var(--line2)}
   .night-track{height:auto}.night-stick{position:static;height:auto;padding:var(--s6) 0}
   .beats{min-height:0}.beat{position:static;opacity:1;transform:none;margin-bottom:var(--s5)}
 }
+
+/* ── Der Ton-Fluss: eine Schallwelle zieht sich beim Scrollen durch die Seite ── */
+#river{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;overflow:visible}
+#river .bed{fill:none;stroke:rgba(242,236,225,.07);stroke-width:1.5}
+#river .flow{fill:none;stroke:var(--sig);stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,90,44,.55))}
+#river .head{fill:var(--sig);filter:drop-shadow(0 0 10px var(--sig))}
+main,header,section,footer,.ticker{position:relative;z-index:1}
+.wordmark{font:300 clamp(80px,19vw,300px)/.85 var(--serif);letter-spacing:-.05em;margin:var(--s4) 0 var(--s5);
+  color:transparent;-webkit-text-stroke:1px rgba(242,236,225,.25);
+  background:linear-gradient(to top,var(--sig) 0 50%,transparent 50%) 0 var(--fill,0%)/100% 200% no-repeat;-webkit-background-clip:text;background-clip:text}
+.deck{transform-style:preserve-3d;transition:transform .6s var(--ease);will-change:transform}
+@media (max-width:960px){#river{display:none}.wordmark{--fill:100%!important}}
+@media (prefers-reduced-motion:reduce){#river{display:none}.wordmark{--fill:100%!important}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"TonFluss","operatingSystem":"Windows 10, Windows 11","applicationCategory":"MultimediaApplication","description":"Lokale KI-Sprachausgabe mit 300+ kommerziell nutzbaren Stimmen für Texte bis 10 Stunden.","offers":{"@type":"Offer","price":"89","priceCurrency":"EUR","url":"https://tonfluss.gumroad.com/l/tonfluss"}}
 </script>
 </head>
 <body>
+<svg id="river" aria-hidden="true"><path class="bed"/><path class="flow"/><circle class="head" r="5"/></svg>
 
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#top"><img src="img/icon.png" alt="">TonFluss</a>
@@ -455,6 +469,7 @@ footer a{border-bottom:1px solid var(--line2)}
 
 <section class="final"><div class="wrap rv">
   <div class="onair" style="justify-content:center"><span class="lamp"></span>Bereit für heute Nacht</div>
+  <div class="wordmark" id="wordmark" aria-hidden="true">TonFluss</div>
   <h2>Dein nächstes Hörbuch<br><em>vertont sich heute Nacht.</em></h2>
   <a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">TonFluss kaufen – 89 € <span class="arr">→</span></a>
   <p class="fine">Einmalzahlung · 14 Tage Geld zurück</p>
@@ -560,6 +575,51 @@ document.querySelectorAll('.rv,#code').forEach((el,i)=>{ el.style.transitionDela
     if(idx!==last){ beats.forEach((b,i)=>b.classList.toggle('on',i===idx)); sub.textContent=beats[idx].dataset.s; last=idx; }
   }
   addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true}); upd();
+})();
+
+// ── Ton-Fluss: Pfad schlängelt sich durch die Seitenränder, wechselt zwischen
+//    den Abschnitten die Seite und endet im Schriftzug, der sich dann füllt ──
+(function(){
+  if(reduce || innerWidth<=960) return;
+  const svg=document.getElementById('river'), bed=svg.querySelector('.bed'), flow=svg.querySelector('.flow'), head=svg.querySelector('.head');
+  const wm=document.getElementById('wordmark'); let len=0;
+  function build(){
+    const W=document.documentElement.clientWidth, H=document.body.scrollHeight;
+    svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const wrap=document.querySelector('.hero .wrap').getBoundingClientRect();
+    const gl=Math.max(24,wrap.left/2), gr=W-gl; // Mitte der Seitenränder
+    const secs=[...document.querySelectorAll('section:not(.final), .ticker')].map(e=>e.getBoundingClientRect().top+scrollY);
+    const w=wm.getBoundingClientRect(), endY=w.top+scrollY+w.height*.55, endX=W/2;
+    let x=gr, y=innerHeight*.75, d=`M${x} ${y}`, side=1;
+    const wig=(y0,y1,xx)=>{ let o=''; for(let yy=y0+24; yy<y1; yy+=24){ const a=Math.sin(yy/38)*6+Math.sin(yy/11)*2.5; o+=` L${(xx+a).toFixed(1)} ${yy}`; } return o; };
+    for(const t of secs){ if(t<=y+80) continue; const yc=t-40; d+=wig(y,yc,x); const nx=side?gl:gr; d+=` C${x} ${yc+60} ${nx} ${yc+20} ${nx} ${yc+80}`; x=nx; y=yc+80; side^=1; }
+    const yb=endY-260; d+=wig(y,yb,x)+` C${x} ${yb+140} ${endX} ${yb+80} ${endX} ${endY}`;
+    bed.setAttribute('d',d); flow.setAttribute('d',d);
+    len=flow.getTotalLength(); flow.style.strokeDasharray=len; upd();
+  }
+  function upd(){
+    if(!len) return;
+    const max=document.body.scrollHeight-innerHeight, p=Math.min(1,scrollY/Math.max(1,max));
+    // der Fluss folgt dem Blick: Spitze knapp unter der Bildschirmmitte
+    const targetY=scrollY+innerHeight*.62; let lo=0,hi=len;
+    for(let i=0;i<18;i++){ const m=(lo+hi)/2; flow.getPointAtLength(m).y<targetY?lo=m:hi=m; }
+    const L=p>.995?len:lo; flow.style.strokeDashoffset=len-L;
+    const pt=flow.getPointAtLength(L); head.setAttribute('cx',pt.x); head.setAttribute('cy',pt.y);
+    const r=wm.getBoundingClientRect(); const f=Math.min(1,Math.max(0,(innerHeight*.62-r.top)/(r.height*.9)));
+    wm.style.setProperty('--fill',(f*100)+'%');
+  }
+  addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,200)});
+  addEventListener('load',build); document.fonts?.ready.then(build); build();
+  document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',build));
+})();
+
+// Sendepult reagiert leicht räumlich auf die Maus
+(function(){
+  const deck=document.querySelector('.deck'); if(reduce||!matchMedia('(hover:hover)').matches) return;
+  addEventListener('mousemove',e=>{ const r=deck.getBoundingClientRect(); if(r.bottom<0) return;
+    const x=(e.clientX-(r.left+r.width/2))/innerWidth, y=(e.clientY-(r.top+r.height/2))/innerHeight;
+    deck.style.transform=`perspective(1200px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`; },{passive:true});
 })();
 </script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
