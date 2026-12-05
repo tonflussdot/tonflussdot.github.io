@@ -96,6 +96,27 @@ nav .links a:hover{color:var(--ink)}nav .links a.on{color:var(--ink);background:
 .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .mini div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:rgba(255,255,255,.02)}.mini small{display:block;color:var(--mut);font-size:12px}
 .pane h4{font:600 15px Sora;margin-bottom:12px}
+
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form label{font-size:12.5px;color:var(--mut)}.form label span{display:block;margin-top:5px;border:1px solid var(--line);border-radius:9px;padding:8px 11px;color:var(--ink);font-size:14px;background:rgba(255,255,255,.03)}
+.form .sel::after{content:"▾";float:right;color:var(--mut)}
+.mtags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.mtags i{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mut)}
+.mtext{border:1px solid rgba(34,211,238,.35);border-radius:10px;padding:12px 14px;font:13.5px/1.75 ui-monospace,Consolas,monospace;color:#d6e2ff;background:#060d1c}.mtext b{color:var(--a1);font-weight:400}
+.mfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:var(--mut)}.mbtn{background:var(--grad);color:#06121f;font-weight:600;border-radius:9px;padding:8px 16px}
+/* Echte Screenshots */
+.shots{max-width:1160px;margin:0 auto}
+.stabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.stabs button{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:99px;padding:9px 18px;font-size:14.5px;color:var(--mut);cursor:pointer;transition:all .2s}
+.stabs button:hover{color:var(--ink)}.stabs button[aria-selected=true]{background:var(--grad);color:#06121f;border-color:transparent;font-weight:600}
+.frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0b1426;box-shadow:0 50px 120px -40px rgba(34,211,238,.35)}
+.frame .wbar{background:rgba(255,255,255,.02)}
+.frame figure{display:none;margin:0;position:relative;cursor:zoom-in}.frame figure.on{display:block;animation:fade .5s var(--ease)}
+.frame img{display:block;width:100%;height:auto}
+.frame figcaption{position:absolute;right:14px;bottom:14px;background:rgba(5,11,24,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;color:var(--ink)}
+.scap{text-align:center;color:var(--mut);margin-top:18px;font-size:15px;min-height:24px}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(3,7,16,.9);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#lb.on{display:flex;animation:fade .3s}#lb img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+#lb button{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;line-height:1}
 /* Stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:60px}
 .stat{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card);text-align:center}
@@ -211,8 +232,114 @@ footer h4{color:var(--ink);font:600 15px Inter;margin-bottom:10px}
  .wbody{grid-template-columns:1fr}.wside{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px}.wside button{white-space:nowrap}
  .calc .in{border-right:0;border-bottom:1px solid var(--line)}footer .wrap{grid-template-columns:1fr}#buybar{display:flex}}
 @media(max-width:600px){.hero{padding-top:48px}#wave{height:76px}.lyric{font-size:15px}.pin{padding:24px}.calc>div{padding:24px}.job .t{flex-wrap:wrap;gap:4px 12px}
- th,td{font-size:13px;padding:10px 8px}.voice{padding:12px 14px;gap:12px}.sample-wave{width:64px}.wmain{padding:16px}.mini{grid-template-columns:1fr}.stat b{font-size:28px}footer{padding-bottom:100px}}
+ th,td{font-size:13px;padding:10px 8px}.voice{padding:12px 14px;gap:12px}.sample-wave{width:64px}.wmain{padding:16px}.mini,.form{grid-template-columns:1fr}.frame figcaption{display:none}.stat b{font-size:28px}footer{padding-bottom:100px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.pains{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1000px;margin:0 auto}
+.pain{padding:26px 26px 26px 64px;position:relative}
+.pain::before{content:"";position:absolute;left:24px;top:30px;width:22px;height:22px;border-radius:50%;border:2px solid #ff8a8a;background:radial-gradient(circle,#ff8a8a 0 3px,transparent 4px)}
+.pain h3{font-size:18.5px;margin-bottom:8px}.pain p{color:var(--mut);font-size:15px}
+.turn{max-width:820px;margin:34px auto 0;text-align:center;font:600 clamp(19px,2.2vw,24px)/1.5 Sora;letter-spacing:-.02em}
+.turn em{font-style:normal}
+/* Produktionen */
+.ptabs,.atabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.ptabs button,.atabs button{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:99px;padding:9px 18px;font-size:14.5px;color:var(--mut);cursor:pointer;transition:all .2s}
+.ptabs button:hover,.atabs button:hover{color:var(--ink)}
+.ptabs button[aria-selected=true],.atabs button[aria-selected=true]{background:var(--grad);color:#06121f;border-color:transparent;font-weight:600}
+.prod{display:grid;grid-template-columns:1.5fr 1fr;gap:0;max-width:1060px;margin:0 auto}
+.prod[hidden]{display:none}
+.pplay{padding:30px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.ptop{display:flex;align-items:center;gap:16px}
+.pbtn{width:58px;height:58px;border-radius:50%;border:0;background:var(--grad);color:#06121f;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 10px 30px -10px rgba(102,228,237,.7);transition:transform .2s}
+.pbtn:hover{transform:scale(1.06)}.pbtn svg{width:22px;height:22px;fill:currentColor}
+.ptop h3{font-size:20px}.ptop p{color:var(--mut);font-size:14px}
+.ptime{display:flex;align-items:center;gap:12px;font:500 12.5px ui-monospace,monospace;color:var(--mut)}
+.ptrack{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;cursor:pointer}.ptrack i{display:block;height:100%;width:var(--p,0%);background:var(--grad)}
+.subs{min-height:150px;border:1px solid var(--line);border-radius:14px;background:#060d1c;padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.subs .emo{align-self:flex-start;font:500 12.5px ui-monospace,Consolas,monospace;color:var(--a1);border:1px solid rgba(34,211,238,.35);border-radius:8px;padding:2px 9px}
+.subs .line{font:500 clamp(16px,1.8vw,19px)/1.55 Inter;color:var(--ink);transition:opacity .3s}
+.subs .next{color:rgba(238,244,255,.35);font-size:14.5px}
+.pmeta{padding:30px;display:flex;flex-direction:column;gap:2px}
+.pmeta .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.pmeta .row span{color:var(--mut)}.pmeta .row b{font-weight:600;text-align:right}.pmeta .row b.ok{color:#7ff0c0}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.files i{font-style:normal;font:500 12px ui-monospace,monospace;border:1px solid var(--line);border-radius:7px;padding:3px 9px;color:var(--mut)}
+.pnote{color:var(--mut);font-size:13px;margin-top:12px}
+/* Zielgruppen */
+.aud{display:grid;grid-template-columns:1.25fr 1fr;max-width:1060px;margin:0 auto}
+.aud[hidden]{display:none}
+.aud>div{padding:34px}.aud>div+div{border-left:1px solid var(--line)}
+.aud h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:18px;letter-spacing:-.03em}
+.aud ul{list-style:none}.aud li{padding:9px 0 9px 30px;position:relative;color:var(--ink);font-size:15.5px}
+.aud li::before{content:"✓";position:absolute;left:4px;color:var(--a1);font-weight:700}
+.aud h4{font:600 13px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.vchips{display:flex;flex-direction:column;gap:8px;margin-bottom:26px}
+.vchip{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:12px;padding:9px 12px;cursor:pointer;font:600 15px Inter;text-align:left;transition:background .2s}
+.vchip:hover,.vchip[aria-pressed=true]{background:rgba(102,228,237,.08)}
+.vchip small{display:block;color:var(--mut);font:500 12.5px Inter}
+.vchip .icon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid #73e2dd;color:#73e2dd;flex:none}
+.vchip .icon svg{width:13px;height:13px;fill:currentColor}.vchip[aria-pressed=true] .icon{background:#73e2dd;color:#091420}
+.acalc{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#060d1c;font-size:14.5px;color:var(--mut)}
+.acalc b{color:var(--ink)}.acalc .big{display:block;font:800 26px Sora;color:#7ff0c0;margin-top:6px}
+/* Leuchtturm-Funktionen */
+.hero3{display:flex;flex-direction:column;gap:22px;max-width:1080px;margin:0 auto}
+.hrow{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.hrow>div{padding:38px}
+.hrow:nth-child(2) .htxt{order:2}
+.hrow .num{font:800 13px Inter;letter-spacing:.14em;color:var(--a1);text-transform:uppercase;margin-bottom:12px}
+.hrow h3{font-size:clamp(24px,3vw,32px);margin-bottom:14px;letter-spacing:-.035em}
+.hrow p{color:var(--mut);font-size:16px;margin-bottom:10px}
+.viz{background:#060d1c;border:1px solid var(--line);border-radius:16px;padding:22px;margin:22px}
+.night{display:flex;flex-direction:column;gap:0}
+.night div{display:grid;grid-template-columns:62px 18px 1fr;gap:10px;align-items:start;font-size:14px;padding:7px 0;color:var(--mut)}
+.night time{font:600 13px ui-monospace,monospace;color:var(--ink)}
+.night i{width:12px;height:12px;border-radius:50%;margin-top:4px;background:#2a3753;border:2px solid #73e2dd}
+.night .warn i{border-color:#f5b544}.night .done i{background:#7ff0c0;border-color:#7ff0c0}
+.night .warn span{color:#f5d08a}.night .done span{color:#7ff0c0}
+.qc div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font:13.5px ui-monospace,Consolas,monospace;color:#d6e2ff}
+.qc div:last-child{border:0}.qc b{color:#7ff0c0;font-weight:500;white-space:nowrap}.qc .fix b{color:#f5d08a}
+.clone{display:flex;flex-direction:column;gap:14px}
+.rec{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut)}
+.rec .dot{width:12px;height:12px;border-radius:50%;background:#ff6b6b;animation:blink 1.2s infinite;flex:none}
+.rec .bars{display:flex;gap:2px;align-items:center;height:30px;flex:1}.rec .bars i{flex:1;background:#73e2dd;border-radius:2px;opacity:.7}
+.arrow{text-align:center;color:var(--a1);font-size:20px}
+.vcard{border:1px solid rgba(169,160,255,.4);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.vcard small{display:block;color:var(--mut);font-weight:500;font-size:12.5px}.vcard span{color:#b4adff;font-size:13px}
+/* Szenarien */
+.scen{max-width:980px;margin:20px auto 0}
+.scen table td:nth-child(2){color:var(--mut);font-weight:500}.scen table td:nth-child(3){color:#ffb4b4;font-weight:600}.scen table td:nth-child(4){color:#7ff0c0;font-weight:600}
+/* Hardware & Garantie */
+.hwg{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;max-width:1080px;margin:0 auto}
+.hwg>div{padding:32px}
+.hwg h3{font-size:22px;margin-bottom:16px}
+.q{margin-bottom:16px}.q p{font-weight:600;margin-bottom:8px;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:10px;padding:8px 14px;font-size:14px;color:var(--mut);cursor:pointer}
+.opts button[aria-pressed=true]{border-color:#73e2dd;color:var(--ink);background:rgba(102,228,237,.1)}
+.res{margin-top:8px;border-radius:12px;padding:16px 18px;font-size:15px;border:1px solid var(--line);background:#060d1c;min-height:60px}
+.res.good{border-color:rgba(127,240,192,.45)}.res.mid{border-color:rgba(245,181,68,.5)}.res.bad{border-color:rgba(255,138,138,.5)}
+.res b{display:block;margin-bottom:4px}.res.good b{color:#7ff0c0}.res.mid b{color:#f5d08a}.res.bad b{color:#ffb4b4}
+.tip{color:var(--mut);font-size:13px;margin-top:12px}
+.req{width:100%;margin-top:22px;font-size:14px}.req th,.req td{padding:9px 10px;font-size:14px}.req td:nth-child(2){color:var(--ink);font-weight:500}
+.gsteps{list-style:none;counter-reset:g;margin:6px 0 18px}
+.gsteps li{counter-increment:g;position:relative;padding:0 0 18px 46px;color:var(--mut);font-size:15px}
+.gsteps li b{display:block;color:var(--ink)}
+.gsteps li::before{content:counter(g);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#06121f;font:700 14px Sora}
+.badge{display:flex;align-items:center;gap:16px;border:1px solid rgba(127,240,192,.35);border-radius:14px;padding:16px;margin-bottom:18px;background:rgba(127,240,192,.05)}
+.badge strong{font:800 34px Sora;color:#7ff0c0;line-height:1}.badge span{font-size:14.5px;color:var(--ink)}
+.legal{color:var(--mut);font-size:13px}
+@media(max-width:600px){#lb{overflow:auto;align-items:flex-start;justify-content:flex-start;padding:60px 12px 12px}#lb img{max-width:none;max-height:none;width:230vw}}
+.feats.f4{grid-template-columns:repeat(4,1fr)}
+/* Vertrauen */
+.trustg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tcard{padding:24px}.tcard h3{font-size:17px;margin:12px 0 6px}.tcard p{color:var(--mut);font-size:14.5px}
+.maker{max-width:1060px;margin:0 auto 22px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:26px 30px}
+.maker img{width:64px;height:64px;border-radius:16px}
+.maker h3{font-size:20px;margin-bottom:4px}.maker p{color:var(--mut);font-size:15px}
+.maker a.btn{white-space:nowrap}
+.pin .guar{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:14px;color:#7ff0c0;font-size:14px;font-weight:600}
+@media (max-width:900px){.pains,.prod,.aud,.hrow,.hwg,.trustg,.maker{grid-template-columns:1fr}.pplay{border-right:0;border-bottom:1px solid var(--line)}
+ .aud>div+div{border-left:0;border-top:1px solid var(--line)}.hrow:nth-child(2) .htxt{order:0}.hrow>div{padding:26px}.viz{margin:0 22px 22px}.maker{text-align:center;justify-items:center}.feats.f4{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pplay,.pmeta,.aud>div,.hwg>div{padding:22px}.scen th,.scen td{font-size:12.5px;padding:9px 6px}.pain{padding:22px 20px 22px 56px}.pain::before{left:20px;top:25px}.feats.f4{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TonFluss","operatingSystem":"Windows 10, Windows 11","applicationCategory":"MultimediaApplication","description":"Lokale KI-Sprachausgabe mit 299 kommerziell nutzbaren Stimmen für Texte bis 10 Stunden.","offers":{"@type":"Offer","price":"89","priceCurrency":"EUR","url":"https://tonfluss.gumroad.com/l/tonfluss"}}</script>
 </head>
@@ -223,19 +350,19 @@ footer h4{color:var(--ink);font:600 15px Inter;margin-bottom:10px}
 
 <nav><div class="wrap">
   <a class="brand" href="#"><img src="img/icon.png" alt="">TonFluss</a>
-  <div class="links"><a href="#stimmen">Stimmen</a><a href="#funktionen">Funktionen</a><a href="#rechner">Rechner</a><a href="#preis">Preis</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#ergebnisse">Ergebnisse</a><a href="#fuer-wen">Für wen</a><a href="#stimmen">Stimmen</a><a href="#rechner">Kosten</a><a href="#preis">Preis</a><a href="#faq">FAQ</a></div>
   <a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">Jetzt kaufen</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
   <div class="pill"><b>Neu</b> 299 kommerziell nutzbare KI-Stimmen inklusive</div>
   <h1><span class="ln"><span>Stundenlange Voiceovers.</span></span><span class="ln"><span class="grad">Lokal. Ohne Abo.</span></span></h1>
-  <p class="lead">TonFluss verwandelt deine Skripte in natürlich klingende Sprache auf Deutsch und Englisch – bis 10 Stunden am Stück, direkt auf deinem PC. Einmal kaufen, unbegrenzt vertonen.</p>
+  <p class="lead">Dein Skript ist fertig – dein Voiceover auch. TonFluss vertont Videos, Hörbücher und Kurse mit natürlich klingenden KI-Stimmen auf Deutsch und Englisch: bis 10 Stunden am Stück, direkt auf deinem PC. Ohne Zeichenlimit. Ohne Abo.</p>
   <div class="cta">
     <a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">TonFluss kaufen – 89 €</a>
     <button type="button" class="btn ghost" id="heroPlay" data-src="audio/TonFluss_Maximilian.mp3" aria-pressed="false"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Maximilian anhören</button>
   </div>
-  <div class="trust"><span>Einmalzahlung, kein Abo</span><span>Keine Kosten pro Zeichen</span><span>14 Tage Geld-zurück-Garantie</span></div>
+  <div class="trust"><span>Einmal 89 €, kein Abo</span><span>Unbegrenzt vertonen</span><span>Texte bleiben auf deinem PC</span><span><a href="#garantie" style="text-decoration:underline;text-underline-offset:3px">14 Tage Geld-zurück-Zusage</a></span></div>
   <p class="lyric" id="lyric" aria-hidden="true" data-text="Willkommen bei TonFluss. Ich bin Maximilian, eine von 299 Stimmen. Gib mir dein Skript, und ich lese es dir vor – auch zehn Stunden am Stück."></p>
   <canvas id="wave" aria-hidden="true"></canvas>
 
@@ -249,9 +376,14 @@ footer h4{color:var(--ink);font:600 15px Inter;margin-bottom:10px}
         <button role="tab" id="t-export" aria-controls="p-export" aria-selected="false" tabindex="-1">Export</button>
       </div>
       <div class="wmain">
-        <div class="pane" id="p-neu" role="tabpanel" aria-labelledby="t-neu"><img class="shot" src="img/app-neues-voiceover.webp" alt="Echter Screenshot: Fenster „Neues Voiceover“ in TonFluss" width="1200" height="760" loading="lazy"></div>
+        <div class="pane" id="p-neu" role="tabpanel" aria-labelledby="t-neu">
+          <div class="form"><label>Name des Projekts<span>Hörbuch – Die letzte Nacht, Kapitel 1</span></label><label>Stimme<span class="sel">Maximilian (de, männlich)</span></label></div>
+          <div class="mtags"><i>Ruhig</i><i>Staunend</i><i>Geheimnisvoll</i><i>Leise</i><i>Dramatisch</i><i>Pause</i></div>
+          <div class="mtext"><b>[ruhig]</b> An diesem Abend ahnte noch niemand, dass ein einziger Anruf alles verändern würde.<br><b>[pause=1.0]</b><br><b>[geheimnisvoll]</b> Auch Paul nicht, der gerade die Tür hinter sich schloss.</div>
+          <div class="mfoot"><span>Vorabprüfung: 4 Blöcke · 21 s Audio</span><span class="mbtn">Lauf starten</span></div>
+        </div>
         <div class="pane" id="p-laufe" role="tabpanel" aria-labelledby="t-laufe" hidden>
-          <div class="job" data-p="58.4" data-speed="0.04"><div class="t">Hörbuch „Die vergessene Insel“ <span>Maximilian · 7 h 42 min</span></div><div class="bar"><i></i></div><span class="tag live" data-pc></span><span class="tag" data-eta="440"></span><span class="tag ok">0 Fehler</span><span class="tag">setzt nach Neustart fort</span></div>
+          <div class="job" data-p="58.4" data-speed="0.04"><div class="t">Hörbuch „Die vergessene Insel“ <span>Maximilian · 7 h 42 min</span></div><div class="bar"><i></i></div><span class="tag live" data-pc></span><span class="tag" data-eta="2310"></span><span class="tag ok">0 Fehler</span><span class="tag">setzt nach Neustart fort</span></div>
           <div class="job" data-p="0"><div class="t">YouTube-Doku Folge 12 <span>Jonas · 24 min</span></div><div class="bar"><i></i></div><span class="tag">wartet in der Warteschlange</span></div>
           <div class="job" data-p="100"><div class="t">Podcast-Intro (3 Sprecher) <span>Mia, Konrad, Rachel · 2 min</span></div><div class="bar"><i></i></div><span class="tag ok">fertig · WAV + SRT + VTT</span></div>
         </div>
@@ -275,6 +407,90 @@ footer h4{color:var(--ink);font:600 15px Inter;margin-bottom:10px}
   </div>
 </div></header>
 
+<section id="problem"><div class="wrap">
+  <div class="sh reveal"><div class="kicker">Kennst du das?</div><h2>Das Skript steht. <span class="grad">Aber die Stimme fehlt.</span></h2><p>Wer regelmäßig Inhalte veröffentlicht, kennt diese Abende.</p></div>
+  <div class="pains"><div class="pain spot reveal"><h3>Das Zeichenkontingent ist leer – mitten im Projekt.</h3><p>Das Video soll morgen online, aber dein Cloud-Abo ist am Limit. Teureres Paket buchen oder bis nächsten Monat warten?</p></div><div class="pain spot reveal"><h3>Du sprichst zum dritten Mal denselben Absatz ein.</h3><p>Mikro, ruhiger Raum, Versprecher, Schnitt. Für zwanzig Minuten Video geht ein ganzer Abend drauf – jede Woche.</p></div><div class="pain spot reveal"><h3>Lange Texte zerlegst du in Häppchen.</h3><p>Viele Dienste schaffen nur kurze Abschnitte. Du stückelst, lädst einzeln herunter und setzt alles von Hand zusammen.</p></div><div class="pain spot reveal"><h3>Dein Manuskript liegt auf fremden Servern.</h3><p>Unveröffentlichte Bücher und vertrauliche Kundenskripte müssen hochgeladen werden, bevor du ein einziges Wort hörst.</p></div></div>
+  <p class="turn reveal">Mit TonFluss legst du abends dein Skript in die Warteschlange – <em class="grad">morgens liegt das fertige Voiceover samt Untertiteln auf deinem PC.</em></p>
+</div></section>
+
+<section id="ergebnisse"><div class="wrap">
+  <div class="sh reveal"><div class="kicker">Echte Ergebnisse</div><h2>Fertige Produktionen – <span class="grad">direkt aus TonFluss</span></h2><p>Nicht geschnitten, nicht nachbearbeitet. Drück auf Play und lies die Untertitel mit, die TonFluss gleich mitliefert.</p></div>
+  <div class="ptabs reveal" role="tablist" aria-label="Produktionen"><button role="tab" id="pt0" aria-controls="pp0" aria-selected="true" tabindex="0">Hörbuch</button><button role="tab" id="pt1" aria-controls="pp1" aria-selected="false" tabindex="-1">YouTube-Doku</button><button role="tab" id="pt2" aria-controls="pp2" aria-selected="false" tabindex="-1">Online-Kurs</button></div>
+  <div class="reveal"><div class="prod spot" id="pp0" role="tabpanel" aria-labelledby="pt0" data-psrc="audio/Beispiel_Hoerbuch.mp3">
+  <div class="pplay">
+    <div class="ptop"><button type="button" class="pbtn" aria-label="Abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><div><h3>Die letzte Nacht – Kapitel 2</h3><p>Hörbuch · Erzähler</p></div></div>
+    <div class="ptime"><span class="cur">0:00</span><div class="ptrack"><i></i></div><span>1:07</span></div>
+    <div class="subs" aria-live="off"><span class="emo">[ruhig]</span><div class="line">Der Brief lag noch immer auf dem Küchentisch, als Paul am nächsten Morgen erwachte. Draußen war der Schnee über Nacht dichter geworden, und die Stadt wirkte wie in Watte gepackt.</div><div class="line next">Er hatte kaum geschlafen. Immer wieder waren ihm die Worte durch den Kopf gegangen: Es ist Zeit, dass du die Wahrheit erfährst. Welche Wahrheit? Und warum gerade jetzt?</div></div>
+  </div>
+  <div class="pmeta">
+    <div class="row"><span>Stimme</span><b>Theo (Deutsch)</b></div>
+    <div class="row"><span>Länge</span><b>1:07 min</b></div>
+    <div class="row"><span>Abschnitte geprüft</span><b class="ok">7 von 7 ✓</b></div>
+    <div class="row"><span>Fehlende Wörter</span><b class="ok">0</b></div>
+    <div class="row"><span>Lautheit</span><b>−16 LUFS (YouTube)</b></div><div class="row"><span>Rechenzeit</span><b>6 min auf RTX 5060</b></div>
+    <div class="files"><i>WAV</i><i>SRT</i><i>VTT</i><i>Prüfbericht</i><i>KI-Nachweis</i></div>
+    <p class="pnote">Unbearbeitet, genau so aus der App exportiert.</p>
+  </div>
+</div><div class="prod spot" id="pp1" role="tabpanel" aria-labelledby="pt1" data-psrc="audio/Beispiel_Doku.mp3" hidden>
+  <div class="pplay">
+    <div class="ptop"><button type="button" class="pbtn" aria-label="Abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><div><h3>Folge 12: Die Tiefsee</h3><p>YouTube-Doku · Erzähler</p></div></div>
+    <div class="ptime"><span class="cur">0:00</span><div class="ptrack"><i></i></div><span>0:11</span></div>
+    <div class="subs" aria-live="off"><span class="emo">[ruhig]</span><div class="line">Elftausend Meter unter der Meeresoberfläche herrscht ewige Dunkelheit. Der Druck ist tausendmal höher als an Land.</div><div class="line next">Und doch gibt es hier Leben – mehr, als Forscher lange für möglich hielten.</div></div>
+  </div>
+  <div class="pmeta">
+    <div class="row"><span>Stimme</span><b>Jonas (Deutsch)</b></div>
+    <div class="row"><span>Länge</span><b>0:11 min</b></div>
+    <div class="row"><span>Abschnitte geprüft</span><b class="ok">2 von 2 ✓</b></div>
+    <div class="row"><span>Fehlende Wörter</span><b class="ok">0</b></div>
+    <div class="row"><span>Lautheit</span><b>−16 LUFS (YouTube)</b></div>
+    <div class="files"><i>WAV</i><i>SRT</i><i>VTT</i><i>Prüfbericht</i><i>KI-Nachweis</i></div>
+    <p class="pnote">Unbearbeitet, genau so aus der App exportiert.</p>
+  </div>
+</div><div class="prod spot" id="pp2" role="tabpanel" aria-labelledby="pt2" data-psrc="audio/Beispiel_Kurs.mp3" hidden>
+  <div class="pplay">
+    <div class="ptop"><button type="button" class="pbtn" aria-label="Abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><div><h3>Lektion 4: Gute Fragen stellen</h3><p>Online-Kurs · Sprecherin</p></div></div>
+    <div class="ptime"><span class="cur">0:00</span><div class="ptrack"><i></i></div><span>0:11</span></div>
+    <div class="subs" aria-live="off"><span class="emo">[ruhig]</span><div class="line">Willkommen zu Lektion vier. Heute geht es um eine Fähigkeit, die oft unterschätzt wird: gute Fragen zu stellen.</div><div class="line next">Eine gute Frage öffnet ein Gespräch, statt es zu beenden.</div></div>
+  </div>
+  <div class="pmeta">
+    <div class="row"><span>Stimme</span><b>Mira (Deutsch)</b></div>
+    <div class="row"><span>Länge</span><b>0:11 min</b></div>
+    <div class="row"><span>Abschnitte geprüft</span><b class="ok">2 von 2 ✓</b></div>
+    <div class="row"><span>Fehlende Wörter</span><b class="ok">0</b></div>
+    <div class="row"><span>Lautheit</span><b>−16 LUFS (YouTube)</b></div>
+    <div class="files"><i>WAV</i><i>SRT</i><i>VTT</i><i>Prüfbericht</i><i>KI-Nachweis</i></div>
+    <p class="pnote">Unbearbeitet, genau so aus der App exportiert.</p>
+  </div>
+</div></div>
+  <script type="application/json" id="prods">[{"dur": 67.42, "chunks": [{"start": 0.0, "end": 10.17, "text": "Der Brief lag noch immer auf dem Küchentisch, als Paul am nächsten Morgen erwachte. Draußen war der Schnee über Nacht dichter geworden, und die Stadt wirkte wie in Watte gepackt.", "emotion": "ruhig"}, {"start": 10.572, "end": 21.942, "text": "Er hatte kaum geschlafen. Immer wieder waren ihm die Worte durch den Kopf gegangen: Es ist Zeit, dass du die Wahrheit erfährst. Welche Wahrheit? Und warum gerade jetzt?", "emotion": "nachdenklich"}, {"start": 22.38, "end": 37.59, "text": "Unter der Unterschrift stand eine Adresse, die er nicht kannte. Eine kleine Straße am Rand der Altstadt, nicht weit vom alten Hafen entfernt. Paul zog seinen Mantel an, steckte den Brief in die Innentasche und trat hinaus in die Kälte.", "emotion": "geheimnisvoll"}, {"start": 38.01, "end": 39.96, "text": "Der Schnee knirschte unter seinen Schuhen.", "emotion": "geheimnisvoll"}, {"start": 40.38, "end": 48.495, "text": "Die Straßen waren fast leer. Nur ein Bäcker schob gerade die ersten Bleche in den Ofen, und der Duft von frischem Brot hing in der Luft.", "emotion": "ruhig"}, {"start": 48.897, "end": 59.427, "text": "Als er die Adresse erreichte, blieb er stehen. Das Haus kannte er doch. Er war als Kind hier gewesen, ganz sicher. Er erinnerte sich an die grüne Tür und an den Löwenkopf aus Messing.", "emotion": "staunend"}, {"start": 59.812, "end": 67.417, "text": "Langsam hob er die Hand und klopfte. Einmal, zweimal. Dann hörte er Schritte, die sich der Tür näherten.", "emotion": "leise"}]}, {"dur": 11.58, "chunks": [{"start": 0.0, "end": 7.14, "text": "Elftausend Meter unter der Meeresoberfläche herrscht ewige Dunkelheit. Der Druck ist tausendmal höher als an Land.", "emotion": "ruhig"}, {"start": 7.542, "end": 11.577, "text": "Und doch gibt es hier Leben – mehr, als Forscher lange für möglich hielten.", "emotion": "staunend"}]}, {"dur": 11.88, "chunks": [{"start": 0.0, "end": 7.62, "text": "Willkommen zu Lektion vier. Heute geht es um eine Fähigkeit, die oft unterschätzt wird: gute Fragen zu stellen.", "emotion": "ruhig"}, {"start": 8.022, "end": 11.877, "text": "Eine gute Frage öffnet ein Gespräch, statt es zu beenden.", "emotion": "nachdenklich"}]}]</script>
+</div></section>
+
+<section id="fuer-wen"><div class="wrap">
+  <div class="sh reveal"><div class="kicker">Für wen</div><h2>Gemacht für alle, die <span class="grad">viel Text vertonen</span></h2><p>Wähle deinen Bereich und hör dir die passenden Stimmen an.</p></div>
+  <div class="atabs reveal" role="tablist" aria-label="Kundengruppen"><button role="tab" id="at0" aria-controls="ap0" aria-selected="true" tabindex="0">YouTube &amp; Faceless</button><button role="tab" id="at1" aria-controls="ap1" aria-selected="false" tabindex="-1">Hörbuch &amp; Self-Publishing</button><button role="tab" id="at2" aria-controls="ap2" aria-selected="false" tabindex="-1">Online-Kurse &amp; Trainer</button><button role="tab" id="at3" aria-controls="ap3" aria-selected="false" tabindex="-1">Podcast &amp; Hörspiel</button><button role="tab" id="at4" aria-controls="ap4" aria-selected="false" tabindex="-1">Agenturen &amp; Freelancer</button></div>
+  <div class="reveal"><div class="aud spot" id="ap0" role="tabpanel" aria-labelledby="at0">
+  <div><h3>Jede Woche neue Videos – ohne jedes Mal ins Mikro zu sprechen.</h3><ul><li>Doku-Erzähler, Erklär- und Story-Stimmen für Long- und Shortform</li><li>Untertitel als SRT und VTT kommen gleich mit</li><li>Auf YouTube-Lautheit (−16 LUFS) gemastert – direkt in den Schnitt</li><li>Kommerziell nutzbar, auch in monetarisierten Videos</li></ul></div>
+  <div><h4>Passende Stimmen</h4><div class="vchips"><button type="button" class="vchip" data-src="audio/TonFluss_Erzaehler_Orion.mp3" aria-pressed="false" aria-label="Jonas anhören"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Jonas<small>Doku · kosmischer Erzähler</small></button><button type="button" class="vchip" data-src="audio/TonFluss_Gregor.mp3" aria-pressed="false" aria-label="Gregor anhören"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Gregor<small>samtiger Bass</small></button><button type="button" class="vchip" data-src="audio/TonFluss_Rachel.mp3" aria-pressed="false" aria-label="Rachel anhören"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Rachel<small>lebhafte Moderatorin</small></button></div>
+  <div class="acalc" data-hours="42">Beispiel: <b>4 Videos à 12 Minuten pro Woche</b> ≈ 42 h Audio im Jahr. Bei einem Cloud-Dienst wären das etwa<span class="big">0 €</span>– mit TonFluss einmalig 89 €.</div></div>
+</div><div class="aud spot" id="ap1" role="tabpanel" aria-labelledby="at1" hidden>
+  <div><h3>Dein Buch als Hörbuch – ohne Studio und ohne Sprecherhonorar.</h3><ul><li>Bis 10 Stunden am Stück – läuft unbeaufsichtigt, auch über mehrere Nächte, und setzt nach Abbruch genau dort fort</li><li>Dialoge mit mehreren Sprechern in einer Datei</li><li>Dein Manuskript bleibt auf deinem PC</li><li>Prüfe die Regeln deiner Hörbuch-Plattform für KI-Stimmen – TonFluss kennzeichnet KI-Audio automatisch</li></ul></div>
+  <div><h4>Passende Stimmen</h4><div class="vchips"><button type="button" class="vchip" data-src="audio/TonFluss_Maximilian.mp3" aria-pressed="false" aria-label="Maximilian anhören"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Maximilian<small>Hörbuch · warm und klar</small></button><button type="button" class="vchip" data-src="audio/TonFluss_Konrad.mp3" aria-pressed="false" aria-label="Konrad anhören"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Konrad<small>voller Hörbuch-Erzähler</small></button><button type="button" class="vchip" data-src="audio/TonFluss_Leonhard.mp3" aria-pressed="false" aria-label="Leonhard anhören"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Leonhard<small>Premium-Erzähler · tief</small></button></div>
+  <div class="acalc" data-hours="18">Beispiel: <b>zwei Romane mit je rund 9 Stunden</b> ≈ 18 h Audio im Jahr. Bei einem Cloud-Dienst wären das etwa<span class="big">0 €</span>– mit TonFluss einmalig 89 €.</div></div>
+</div><div class="aud spot" id="ap2" role="tabpanel" aria-labelledby="at2" hidden>
+  <div><h3>Kurse aktualisieren, ohne alles neu aufzunehmen.</h3><ul><li>Eine Lektion ändern und nur diese neu erzeugen</li><li>Dieselbe Stimme in allen Modulen – auch Monate später</li><li>Ganzes Modul in die Warteschlange, abends starten</li><li>Deutsch und Englisch für internationale Kurse</li></ul></div>
+  <div><h4>Passende Stimmen</h4><div class="vchips"><button type="button" class="vchip" data-src="audio/TonFluss_Mia.mp3" aria-pressed="false" aria-label="Mia anhören"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Mia<small>nah und modern</small></button><button type="button" class="vchip" data-src="audio/TonFluss_Elias.mp3" aria-pressed="false" aria-label="Elias anhören"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Elias<small>warm und sanft</small></button><button type="button" class="vchip" data-src="audio/TonFluss_Victoria.mp3" aria-pressed="false" aria-label="Victoria anhören"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Victoria<small>Mystery-Erzählerin</small></button></div>
+  <div class="acalc" data-hours="12">Beispiel: <b>ein Kurs mit 12 Stunden Lektionen</b> ≈ 12 h Audio im Jahr. Bei einem Cloud-Dienst wären das etwa<span class="big">0 €</span>– mit TonFluss einmalig 89 €.</div></div>
+</div><div class="aud spot" id="ap3" role="tabpanel" aria-labelledby="at3" hidden>
+  <div><h3>Ein ganzes Ensemble – aus einem einzigen Skript.</h3><ul><li>Rollen per NAME: im Text, jede Figur mit eigener Stimme</li><li>Stimmung Satz für Satz: [leise], [ängstlich], [dramatisch]</li><li>Kinder- und Jugendstimmen für Familien-Hörspiele</li><li>Fertig gemischt in einer Datei</li></ul></div>
+  <div><h4>Passende Stimmen</h4><div class="vchips"><button type="button" class="vchip" data-src="audio/TonFluss_Kleine_Lea.mp3" aria-pressed="false" aria-label="Lea anhören"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Lea<small>Kinderstimme · Mädchen, 8</small></button><button type="button" class="vchip" data-src="audio/TonFluss_Felix.mp3" aria-pressed="false" aria-label="Felix anhören"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Felix<small>Abenteuer · energiegeladen</small></button><button type="button" class="vchip" data-src="audio/TonFluss_Little_Samuel.mp3" aria-pressed="false" aria-label="Samuel anhören"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Samuel<small>Kinderstimme · Junge, 9</small></button></div>
+  <div class="acalc" data-hours="20">Beispiel: <b>zwei Hörspiel-Folgen pro Monat</b> ≈ 20 h Audio im Jahr. Bei einem Cloud-Dienst wären das etwa<span class="big">0 €</span>– mit TonFluss einmalig 89 €.</div></div>
+</div><div class="aud spot" id="ap4" role="tabpanel" aria-labelledby="at4" hidden>
+  <div><h3>Mehr Kundenprojekte – bei festen Kosten.</h3><ul><li>Kommerzielle Nutzung inklusive, auch für Kundenprojekte</li><li>Kundentexte werden nicht hochgeladen</li><li>Varianten in Minuten statt neuer Studiotermine</li><li>Keine Kosten pro Zeichen: feste Kalkulation</li></ul></div>
+  <div><h4>Passende Stimmen</h4><div class="vchips"><button type="button" class="vchip" data-src="audio/TonFluss_Maximilian.mp3" aria-pressed="false" aria-label="Maximilian anhören"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Maximilian<small>Hörbuch · warm und klar</small></button><button type="button" class="vchip" data-src="audio/TonFluss_Julian.mp3" aria-pressed="false" aria-label="Julian anhören"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Julian<small>samtig · nah am Mikro</small></button><button type="button" class="vchip" data-src="audio/TonFluss_Rachel.mp3" aria-pressed="false" aria-label="Rachel anhören"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Rachel<small>lebhafte Moderatorin</small></button></div>
+  <div class="acalc" data-hours="60">Beispiel: <b>Erklärvideos und Spots für mehrere Kunden</b> ≈ 60 h Audio im Jahr. Bei einem Cloud-Dienst wären das etwa<span class="big">0 €</span>– mit TonFluss einmalig 89 €.</div></div>
+</div></div>
+</div></section>
+
 <section id="stimmen"><div class="wrap">
   <div class="sh reveal"><div class="kicker">Hörproben</div><h2>Hör selbst, wie <span class="grad">TonFluss</span> klingt</h2><p>20 Hörproben aus der Bibliothek mit 299 Stimmen – unbearbeitet, direkt aus der App.</p></div>
   <div class="filters reveal" role="group" aria-label="Stimmen filtern">
@@ -288,10 +504,28 @@ footer h4{color:var(--ink);font:600 15px Inter;margin-bottom:10px}
   <p class="vhint">Eigene Stimme gewünscht? Aus 15–30 Sekunden Aufnahme legst du sie in der App selbst an.</p>
 </div></section>
 
-<section id="funktionen"><div class="wrap">
-  <div class="sh reveal"><div class="kicker">Funktionen</div><h2>Gebaut für <span class="grad">lange</span> Projekte</h2><p>Hörbücher, Dokus, Kurse, Faceless-Kanäle: TonFluss arbeitet durch, während du schläfst.</p></div>
-  <div class="feats"><div class="feat spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><h3>Bis 10 Stunden am Stück</h3><p>Ganze Hörbücher in einem Lauf. Absturz, Stromausfall oder Neustart? TonFluss macht genau an der Stelle weiter.</p></div><div class="feat spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Warteschlange</h3><p>Mehrere Skripte einreihen, abends starten, morgens ist alles fertig vertont.</p></div><div class="feat spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/></svg></div><h3>Emotionen per Tag</h3><p>[ruhig], [begeistert], [traurig], [geheimnisvoll] – steuere die Stimmung Satz für Satz.</p></div><div class="feat spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-3.5 3.5-5 6-5s5 1.5 6 5M14 15.3c.6-.2 1.3-.3 2-.3 2.5 0 5 1.5 6 5"/></svg></div><h3>Mehrere Sprecher</h3><p>Dialoge und Hörspiele: Jede Figur bekommt ihre eigene Stimme – in einer einzigen Datei.</p></div><div class="feat spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Selbstprüfung</h3><p>Jeder Abschnitt wird automatisch gegengehört. Verschluckte Wörter werden neu erzeugt, nie still übernommen.</p></div><div class="feat spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg></div><h3>Fertig für den Schnitt</h3><p>WAV, FLAC oder MP3, auf YouTube-Lautheit gemastert, plus Untertitel (SRT, VTT) mit Zeitmarken.</p></div></div>
+<section id="app"><div class="wrap">
+  <div class="sh reveal"><div class="kicker">Die App</div><h2>So sieht <span class="grad">TonFluss</span> aus</h2><p>Echte Screenshots, keine Entwürfe. Klick auf ein Bild, um es in voller Größe zu sehen.</p></div>
+  <div class="shots reveal">
+    <div class="stabs" role="tablist" aria-label="Screenshots"><button type="button" role="tab" id="st-neu" aria-controls="sf-neu" aria-selected="true" tabindex="0" data-cap="Text einfügen, Stimme wählen, Stimmung per Klick setzen – mit Vorabprüfung von Länge und Rechenzeit.">Neues Voiceover</button><button type="button" role="tab" id="st-laeufe" aria-controls="sf-laeufe" aria-selected="false" tabindex="-1" data-cap="Mehrere Läufe nacheinander: einer rechnet, die nächsten warten, fertige liegen mit Bericht bereit.">Läufe</button><button type="button" role="tab" id="st-stimmen" aria-controls="sf-stimmen" aria-selected="false" tabindex="-1" data-cap="Alle Stimmen durchsuchen, anhören und per Klick übernehmen – oder eine eigene anlegen.">Stimmen</button></div>
+    <div class="frame"><div class="wbar"><i></i><i></i><i></i><span>TonFluss</span></div><figure id="sf-neu" role="tabpanel" aria-labelledby="st-neu" class="on" data-full="img/app-neu-voll.webp"><img src="img/app-neu.webp" alt="Echter Screenshot aus TonFluss: Neues Voiceover" width="1800" height="1322" loading="lazy"><figcaption>Klicken zum Vergrößern</figcaption></figure><figure id="sf-laeufe" role="tabpanel" aria-labelledby="st-laeufe" class="" data-full="img/app-laeufe-voll.webp"><img src="img/app-laeufe.webp" alt="Echter Screenshot aus TonFluss: Läufe" width="1800" height="911" loading="lazy"><figcaption>Klicken zum Vergrößern</figcaption></figure><figure id="sf-stimmen" role="tabpanel" aria-labelledby="st-stimmen" class="" data-full="img/app-stimmen-voll.webp"><img src="img/app-stimmen.webp" alt="Echter Screenshot aus TonFluss: Stimmen" width="1800" height="1249" loading="lazy"><figcaption>Klicken zum Vergrößern</figcaption></figure></div>
+    <p class="scap" id="scap">Text einfügen, Stimme wählen, Stimmung per Klick setzen – mit Vorabprüfung von Länge und Rechenzeit.</p>
+  </div>
 </div></section>
+
+<section id="funktionen"><div class="wrap">
+  <div class="sh reveal"><div class="kicker">Was TonFluss besonders macht</div><h2>Drei Dinge, die du <span class="grad">sonst nirgends</span> so bekommst</h2></div>
+  <div class="hero3">
+    <div class="hrow spot reveal"><div class="htxt"><div class="num">01 · Nachtlauf</div><h3>Arbeitet die ganze Nacht – und gibt nicht auf.</h3><p>Texte mit 10 Stunden und mehr in einem einzigen Lauf – TonFluss arbeitet unbeaufsichtigt, bei einem Hörbuch auch über mehrere Nächte. Stürzt der PC ab oder fällt der Strom aus, macht TonFluss nach dem Neustart genau beim letzten Abschnitt weiter.</p><p>Mehrere Projekte stellst du einfach in die Warteschlange.</p></div>
+      <div class="viz night" aria-hidden="true"><div><time>22:00</time><i></i><span>Warteschlange gestartet · 3 Doku-Folgen, 45 min Audio</span></div><div><time>23:20</time><i></i><span>Folge 1 fertig · 0 Fehler</span></div><div class="warn"><time>00:31</time><i></i><span>Stromausfall – PC startet neu</span></div><div><time>00:34</time><i></i><span>Folge 2 setzt bei Abschnitt 38 fort</span></div><div class="done"><time>02:05</time><i></i><span>Alle 3 Folgen fertig · WAV + Untertitel + Bericht</span></div></div></div>
+    <div class="hrow spot reveal"><div class="htxt"><div class="num">02 · Selbstprüfung</div><h3>Hört sich selbst gegen – bevor du es tust.</h3><p>Jeder Abschnitt wird nach dem Erzeugen automatisch abgehört und mit deinem Text verglichen. Fehlt ein Wort oder hängt die Stimme, erzeugt TonFluss den Abschnitt neu.</p><p>Am Ende bekommst du einen Prüfbericht – nichts wird still übernommen.</p></div>
+      <div class="viz qc" aria-hidden="true"><div>Abschnitt 1 · [ruhig]<b>✓ geprüft</b></div><div>Abschnitt 2 · [geheimnisvoll]<b>✓ geprüft</b></div><div class="fix">Abschnitt 3 · Wort fehlte<b>↻ neu erzeugt</b></div><div>Abschnitt 3 · 2. Versuch<b>✓ geprüft</b></div><div>Abschnitt 4 · [staunend]<b>✓ geprüft</b></div></div></div>
+    <div class="hrow spot reveal"><div class="htxt"><div class="num">03 · Eigene Stimme</div><h3>Deine Stimme – ohne dass du sprechen musst.</h3><p>Aus einer Aufnahme von 15 bis 30 Sekunden legst du deine eigene Stimme an. Danach liest TonFluss jedes Skript mit deinem Klang vor.</p><p>Erlaubt für deine eigene Stimme oder die einer Person, die ausdrücklich zugestimmt hat.</p></div>
+      <div class="viz clone" aria-hidden="true"><div class="rec"><span class="dot"></span><div class="bars"><i style="height:43%"></i><i style="height:70%"></i><i style="height:72%"></i><i style="height:59%"></i><i style="height:53%"></i><i style="height:54%"></i><i style="height:57%"></i><i style="height:60%"></i><i style="height:49%"></i><i style="height:74%"></i><i style="height:58%"></i><i style="height:40%"></i><i style="height:54%"></i><i style="height:75%"></i><i style="height:76%"></i><i style="height:74%"></i><i style="height:71%"></i><i style="height:58%"></i><i style="height:26%"></i><i style="height:77%"></i><i style="height:31%"></i><i style="height:73%"></i><i style="height:74%"></i><i style="height:30%"></i><i style="height:28%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:84%"></i><i style="height:98%"></i><i style="height:100%"></i><i style="height:50%"></i><i style="height:12%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:15%"></i><i style="height:94%"></i><i style="height:86%"></i></div><span>0:24</span></div><div class="arrow">↓</div><div class="vcard"><div>Meine Stimme<small>aus 24 s Aufnahme · Deutsch</small></div><span>bereit ✓</span></div></div></div>
+  </div>
+  <div class="sh reveal" style="margin:64px auto 30px"><h2 style="font-size:clamp(24px,3vw,32px)">Und alles, was du sonst noch brauchst</h2></div>
+  <div class="feats f4"><div class="feat spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Warteschlange</h3><p>Mehrere Skripte einreihen und starten – TonFluss arbeitet sie nacheinander ab, während du schläfst.</p></div><div class="feat spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/></svg></div><h3>Emotionen per Tag</h3><p>[ruhig], [begeistert], [traurig], [geheimnisvoll] – steuere die Stimmung Satz für Satz.</p></div><div class="feat spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-3.5 3.5-5 6-5s5 1.5 6 5M14 15.3c.6-.2 1.3-.3 2-.3 2.5 0 5 1.5 6 5"/></svg></div><h3>Mehrere Sprecher</h3><p>Dialoge und Hörspiele: Jede Figur bekommt ihre eigene Stimme – in einer einzigen Datei.</p></div><div class="feat spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg></div><h3>Fertig für den Schnitt</h3><p>WAV, FLAC oder MP3, auf YouTube-Lautheit gemastert, plus Untertitel (SRT, VTT) mit Zeitmarken.</p></div></div>
+</section>
 
 <section><div class="wrap split">
   <div class="reveal"><div class="kicker">So einfach</div><h2>Text rein, <span class="grad">Voiceover</span> raus</h2><p>Schreib dein Skript wie gewohnt. Mit kleinen Markierungen bestimmst du Stimmung, Pausen und Sprecher – TonFluss erledigt den Rest.</p><p>Kein Studio, kein Mikrofon, keine Abrechnung pro Zeichen.</p>
@@ -303,7 +537,7 @@ footer h4{color:var(--ink);font:600 15px Inter;margin-bottom:10px}
 </div></section>
 
 <section id="rechner"><div class="wrap">
-  <div class="sh reveal"><div class="kicker">Rechner</div><h2>Was dich ein <span class="grad">Abo</span> kosten würde</h2><p>Schieb die Regler auf deine Werte. Cloud-Dienste rechnen pro Zeichen ab – TonFluss kostet einmal 89 €.</p></div>
+  <div class="sh reveal"><div class="kicker">Rechner</div><h2>Rechne selbst: <span class="grad">Abo oder einmal 89 €?</span></h2><p>Schieb die Regler auf deine Werte. Cloud-Dienste rechnen pro Zeichen ab – TonFluss kostet einmal 89 €.</p></div>
   <div class="calc spot reveal">
     <div class="in">
       <label for="hrs">Audio pro Jahr <output id="hrsOut">20 h</output></label>
@@ -316,22 +550,44 @@ footer h4{color:var(--ink);font:600 15px Inter;margin-bottom:10px}
       <div class="row"><span>Cloud-Dienst pro Jahr</span><b id="cloud">0 €</b></div>
       <div class="row tf"><span>TonFluss, einmalig</span><b>89 €</b></div>
       <p class="save" id="save"></p>
+      <p class="note">TonFluss hat sich nach rund <b id="be">0</b> Stunden Audio bezahlt gemacht.</p>
     </div>
   </div>
+  <div class="scen tbl reveal"><table><thead><tr><th>Typischer Einsatz</th><th>Audio</th><th>Cloud-Dienst</th><th>Du sparst mit TonFluss</th></tr></thead><tbody><tr data-hours="42"><td>YouTube &amp; Faceless</td><td>42 h / Jahr</td><td></td><td></td></tr><tr data-hours="18"><td>Hörbuch &amp; Self-Publishing</td><td>18 h / Jahr</td><td></td><td></td></tr><tr data-hours="12"><td>Online-Kurse &amp; Trainer</td><td>12 h / Jahr</td><td></td><td></td></tr><tr data-hours="20"><td>Podcast &amp; Hörspiel</td><td>20 h / Jahr</td><td></td><td></td></tr><tr data-hours="60"><td>Agenturen &amp; Freelancer</td><td>60 h / Jahr</td><td></td><td></td></tr></tbody></table></div>
 </div></section>
 
-<section id="schritte"><div class="wrap">
-  <div class="sh reveal"><div class="kicker">In 3 Schritten</div><h2>Vom Kauf zum ersten Voiceover</h2></div>
-  <div class="steps">
-    <div class="step spot reveal"><h3>Installieren</h3><p>Setup starten. Der Assistent richtet alles ein und lädt einmalig die KI-Modelle (ca. 8 GB).</p></div>
-    <div class="step spot reveal"><h3>Stimme wählen</h3><p>Stimmen anhören und die passende per Klick übernehmen – oder deine eigene Stimme anlegen.</p></div>
-    <div class="step spot reveal"><h3>Starten</h3><p>Text einfügen, Vorschau anhören, Lauf starten. Fortschritt und Restzeit siehst du live.</p></div>
+<section id="garantie"><div class="wrap">
+  <div class="sh reveal"><div class="kicker">Ohne Risiko</div><h2>Läuft es auf deinem PC? <span class="grad">Finde es in 10 Sekunden heraus.</span></h2><p>Klare Anforderungen, klare Zusage – damit du genau weißt, worauf du dich einlässt.</p></div>
+  <div class="hwg">
+    <div class="spot reveal"><h3>Hardware-Check</h3>
+      <div class="q"><p>Windows 10 oder 11 (64 Bit)?</p><div class="opts" data-q="os"><button type="button" data-v="ja" aria-pressed="false">Ja</button><button type="button" data-v="nein" aria-pressed="false">Nein / Mac</button></div></div>
+      <div class="q"><p>Welche Grafikkarte hast du?</p><div class="opts" data-q="gpu"><button type="button" data-v="nv8" aria-pressed="false">NVIDIA ab 8 GB</button><button type="button" data-v="nvk" aria-pressed="false">NVIDIA unter 8 GB</button><button type="button" data-v="ai" aria-pressed="false">AMD / Intel</button><button type="button" data-v="weiss" aria-pressed="false">Weiß ich nicht</button></div></div>
+      <div class="q"><p>Arbeitsspeicher?</p><div class="opts" data-q="ram"><button type="button" data-v="ok" aria-pressed="false">16 GB oder mehr</button><button type="button" data-v="klein" aria-pressed="false">weniger als 16 GB</button></div></div>
+      <div class="res" id="hwres" role="status"></div>
+      <table class="req"><thead><tr><th></th><th>Empfohlen</th><th>CPU-Modus</th></tr></thead><tbody>
+        <tr><td>System</td><td>Windows 10/11, 64 Bit</td><td>Windows 10/11, 64 Bit</td></tr>
+        <tr><td>Grafik</td><td>NVIDIA ab 8 GB</td><td>beliebig (AMD, Intel)</td></tr>
+        <tr><td>Arbeitsspeicher</td><td>16 GB</td><td>16 GB</td></tr>
+        <tr><td>Speicherplatz</td><td>20 GB frei</td><td>12 GB frei</td></tr>
+        <tr><td>Ideal für</td><td>lange Projekte, Hörbücher</td><td>kurze Clips bis ~10 min</td></tr></tbody></table>
+    </div>
+    <div class="spot reveal"><h3>Die Geld-zurück-Zusage</h3>
+      <div class="badge"><strong>14</strong><span>Tage ab Kauf: Startet TonFluss auf deinem PC trotz erfüllter Mindestanforderungen nicht, bekommst du den vollen Kaufpreis zurück.</span></div>
+      <ol class="gsteps"><li><b>Kaufen und installieren</b>Setup starten, der Assistent richtet alles ein.</li><li><b>Läuft es nicht?</b>Erstelle in der App mit einem Klick das Support-Paket.</li><li><b>Mail genügt</b>Schick es an <a href="mailto:tonfluss@proton.me">tonfluss@proton.me</a> – du bekommst dein Geld zurück.</li></ol>
+      <p class="legal">Mindestanforderungen: Windows 10/11 (64 Bit), NVIDIA-Grafikkarte mit 8 GB, 16 GB Arbeitsspeicher, 20 GB freier Platz. Über dein gesetzliches Widerrufsrecht informiert dich Gumroad beim Kauf; bei digitalen Inhalten kann es mit Beginn des Downloads erlöschen – die Geld-zurück-Zusage gilt unabhängig davon.</p>
+    </div>
   </div>
-</div></section>
+</section>
 
 <section id="vergleich"><div class="wrap">
   <div class="sh reveal"><div class="kicker">Vergleich</div><h2>Warum <span class="grad">TonFluss</span> statt Abo?</h2><p>Cloud-Dienste rechnen pro Zeichen ab. Bei langen Projekten wird das schnell teuer.</p></div>
   <div class="tbl reveal"><table><thead><tr><th></th><th>TonFluss</th><th>Typische Cloud-Abos</th></tr></thead><tbody><tr><td>Kosten</td><td>einmalig 89 €</td><td>monatlich, nach Zeichen</td></tr><tr><td>10 Stunden Audio</td><td>inklusive</td><td>oft nur in teuren Stufen</td></tr><tr><td>Lange Texte am Stück</td><td>ja, mit Fortsetzen</td><td>meist in Teilen</td></tr><tr><td>Warteschlange</td><td>ja</td><td>selten</td></tr><tr><td>Deine Texte</td><td>bleiben auf deinem PC</td><td>werden hochgeladen</td></tr><tr><td>Kommerzielle Nutzung</td><td>inklusive</td><td>je nach Tarif</td></tr></tbody></table></div>
+</div></section>
+
+<section id="vertrauen"><div class="wrap">
+  <div class="sh reveal"><div class="kicker">Vertrauen</div><h2>Gekauft bei einem <span class="grad">echten Menschen</span></h2></div>
+  <div class="maker spot reveal"><img src="img/icon.png" alt=""><div><h3>Hinter TonFluss steht Jonathan Okorafor</h3><p>Einzelunternehmer aus Ingolstadt. Kein anonymer Shop: vollständiges Impressum, direkte E-Mail – und eine Software, die aus seiner eigenen Video-Produktion entstanden ist.</p></div><a class="btn ghost" href="mailto:tonfluss@proton.me">Frage stellen</a></div>
+  <div class="trustg"><div class="tcard spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Sichere Zahlung über Gumroad</h3><p>Gumroad wickelt den Kauf als Händler ab (Merchant of Record) – mit Rechnung und ausgewiesener MwSt. Karte, PayPal oder Apple Pay.</p></div><div class="tcard spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg></div><h3>Deine Daten bleiben bei dir</h3><p>Texte, Aufnahmen und Audio verlassen deinen PC nicht. Übertragen werden nur Lizenzschlüssel und ein zufälliger Gerätename.</p></div><div class="tcard spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-3.5 3.5-5 6-5s5 1.5 6 5M14 15.3c.6-.2 1.3-.3 2-.3 2.5 0 5 1.5 6 5"/></svg></div><h3>Rechtlich saubere Stimmen</h3><p>Alle mitgelieferten Stimmen sind künstlich entworfen – keine ist der Klon einer realen Person. Kommerziell nutzbar.</p></div><div class="tcard spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/></svg></div><h3>KI-Kennzeichnung eingebaut</h3><p>Jede Datei bekommt automatisch einen KI-Nachweis. So bist du für Transparenzpflichten vorbereitet.</p></div><div class="tcard spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><h3>Kein Abo, keine Kündigung</h3><p>Einmal 89 €. 12 Monate Updates inklusive, danach läuft deine Version unbegrenzt weiter.</p></div><div class="tcard spot reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Echter Ansprechpartner</h3><p>Kein anonymer Anbieter: vollständiges Impressum und direkter Kontakt per E-Mail.</p></div></div>
 </div></section>
 
 <section id="preis"><div class="wrap">
@@ -342,17 +598,18 @@ footer h4{color:var(--ink);font:600 15px Inter;margin-bottom:10px}
     <div style="color:var(--mut)">inkl. 19 % MwSt. (Deutschland) · kein Abo</div>
     <ul><li>299 KI-Stimmen, kommerziell nutzbar</li><li>Texte bis 10 Stunden und mehr</li><li>Warteschlange &amp; Mehrsprecher</li><li>Emotions-Tags &amp; Selbstprüfung</li><li>WAV, FLAC, MP3 + Untertitel</li><li>Bis 3 eigene PCs, 12 Monate Updates</li></ul>
     <a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true" style="width:100%;padding:16px">Weiter zum Gumroad-Checkout</a>
+    <div class="guar">✓ 14 Tage Geld-zurück-Zusage · sofortiger Download</div>
     <div class="fine">Sichere Zahlung über Gumroad · Karte, PayPal, Apple Pay · 14 Tage Geld zurück, falls TonFluss auf deinem PC nicht startet</div>
   </div></div>
 </div></section>
 
 <section id="faq"><div class="wrap">
   <div class="sh reveal"><div class="kicker">FAQ</div><h2>Häufige Fragen</h2></div>
-  <div class="faq"><details class="reveal"><summary>Welche Hardware brauche ich?</summary><div class="ans"><div><p>Windows 10 oder 11 (64 Bit) und 16 GB Arbeitsspeicher. Mit einer NVIDIA-Grafikkarte ab 8 GB (empfohlen, 20 GB frei) oder im CPU-Modus auf jedem modernen PC, auch mit AMD- oder Intel-Grafik (für kurze Projekte bis etwa 10 Minuten Audio, 12 GB frei).</p></div></div></details><details class="reveal"><summary>Darf ich die Stimmen kommerziell nutzen?</summary><div class="ans"><div><p>Ja. Audio aus den mitgelieferten Stimmen darfst du für monetarisierte Videos, Podcasts, Hörbücher, Werbung und Kundenprojekte nutzen. Alle Stimmen sind künstlich entworfen, keine ist der Klon einer realen Person.</p></div></div></details><details class="reveal"><summary>Wie schnell ist TonFluss?</summary><div class="ans"><div><p>Mit NVIDIA-Grafikkarte rechnet TonFluss auf der Karte; lange Projekte laufen am besten über Nacht – genau dafür ist TonFluss gebaut. Im CPU-Modus braucht ein 8-Kern-Prozessor rund 6–7 Minuten pro Minute Audio.</p></div></div></details><details class="reveal"><summary>Brauche ich Internet?</summary><div class="ans"><div><p>Nur für die Einrichtung (ca. 8 GB Download). Danach entstehen deine Voiceovers lokal; Texte und Audios bleiben bei dir.</p></div></div></details><details class="reveal"><summary>Kann ich meine eigene Stimme verwenden?</summary><div class="ans"><div><p>Ja. Aus einer Aufnahme von 15 bis 30 Sekunden legst du deine eigene Stimme an – oder die einer Person, die es dir ausdrücklich erlaubt hat.</p></div></div></details><details class="reveal"><summary>Auf wie vielen PCs darf ich TonFluss nutzen?</summary><div class="ans"><div><p>Eine Person auf bis zu 3 eigenen PCs. Updates sind 12 Monate inklusive, die App läuft danach unbegrenzt weiter.</p></div></div></details><details class="reveal"><summary>Was, wenn es bei mir nicht läuft?</summary><div class="ans"><div><p>Startet TonFluss trotz erfüllter Anforderungen nicht, bekommst du innerhalb von 14 Tagen dein Geld zurück. Eine kurze Mail genügt.</p></div></div></details></div>
+  <div class="faq"><details class="reveal"><summary>Klingt das nicht nach Roboter?</summary><div class="ans"><div><p>Hör selbst: Alle Hörproben und Produktionen auf dieser Seite sind unbearbeitet, genau so kommen sie aus der App. Mit Emotions-Tags steuerst du die Stimmung Satz für Satz.</p></div></div></details><details class="reveal"><summary>Darf ich KI-Hörbücher auf Hörbuch-Plattformen veröffentlichen?</summary><div class="ans"><div><p>Das regelt jede Plattform selbst; manche verlangen eine Kennzeichnung oder lassen KI-Stimmen nur eingeschränkt zu. Prüfe die Regeln deiner Plattform. TonFluss legt zu jeder Datei automatisch einen KI-Nachweis an.</p></div></div></details><details class="reveal"><summary>Darf ich die Stimmen kommerziell nutzen?</summary><div class="ans"><div><p>Ja. Audio aus den mitgelieferten Stimmen darfst du für monetarisierte Videos, Podcasts, Hörbücher, Werbung und Kundenprojekte nutzen. Alle Stimmen sind künstlich entworfen, keine ist der Klon einer realen Person.</p></div></div></details><details class="reveal"><summary>Kann ich meine eigene Stimme verwenden?</summary><div class="ans"><div><p>Ja. Aus einer Aufnahme von 15 bis 30 Sekunden legst du deine eigene Stimme an – oder die einer Person, die es dir ausdrücklich erlaubt hat.</p></div></div></details><details class="reveal"><summary>Auf wie vielen PCs darf ich TonFluss nutzen?</summary><div class="ans"><div><p>Eine Person auf bis zu 3 eigenen PCs. Updates sind 12 Monate inklusive, die App läuft danach unbegrenzt weiter.</p></div></div></details><details class="reveal"><summary>Wie schnell ist TonFluss?</summary><div class="ans"><div><p>Gemessen auf einer NVIDIA RTX 5060 mit 8 GB: rund 5 Minuten Rechenzeit pro Minute Audio, inklusive Selbstprüfung. Ein 15-Minuten-Video ist damit in gut einer Stunde fertig; ein ganzes Hörbuch läuft unbeaufsichtigt über mehrere Nächte. Im CPU-Modus braucht ein 8-Kern-Prozessor rund 6–7 Minuten pro Minute Audio.</p></div></div></details><details class="reveal"><summary>Welche Hardware brauche ich?</summary><div class="ans"><div><p>Empfohlen: Windows 10 oder 11 (64 Bit), NVIDIA-Grafikkarte ab 8 GB, 16 GB Arbeitsspeicher, 20 GB frei. Ohne NVIDIA läuft TonFluss im CPU-Modus – gut für kurze Projekte bis etwa 10 Minuten Audio. Mach oben den Hardware-Check.</p></div></div></details><details class="reveal"><summary>Brauche ich Internet?</summary><div class="ans"><div><p>Nur für die Einrichtung (ca. 8 GB Download), das Aktivieren des Lizenzschlüssels und eine kurze Lizenzprüfung höchstens alle 14 Tage. Dabei gehen nur der Schlüssel und ein zufälliger Gerätename an den Shop – nie deine Texte oder Audios.</p></div></div></details><details class="reveal"><summary>Was passiert nach dem Kauf?</summary><div class="ans"><div><p>Du bekommst sofort eine E-Mail von Gumroad mit Download-Link und Lizenzschlüssel. Setup starten, der Assistent richtet alles ein und lädt einmalig die KI-Modelle. Danach kannst du direkt loslegen.</p></div></div></details></div>
 </div></section>
 
 <section style="padding-top:20px"><div class="wrap">
-  <div class="final reveal"><h2>Dein nächstes Hörbuch<br><span class="grad">vertont sich heute Nacht.</span></h2><p>299 Stimmen. Keine Limits. Einmal zahlen.</p><a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">TonFluss jetzt kaufen – 89 €</a></div>
+  <div class="final reveal"><h2>Dein nächstes Voiceover<br><span class="grad">entsteht heute Nacht.</span></h2><p>299 Stimmen. Kein Zeichenlimit. Einmal zahlen – und 14 Tage ohne Risiko testen.</p><a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">TonFluss jetzt kaufen – 89 €</a></div>
 </div></section>
 
 <footer><div class="wrap">
@@ -361,6 +618,7 @@ footer h4{color:var(--ink);font:600 15px Inter;margin-bottom:10px}
   <div><h4>Rechtliches</h4><p>Verkauf und Zahlungsabwicklung über Gumroad als Wiederverkäufer (Merchant of Record). Es gelten die Nutzungsbedingungen von TonFluss.</p></div>
 </div></footer>
 
+<div id="lb" role="dialog" aria-modal="true" aria-label="Screenshot vergrößert"><button type="button" aria-label="Schließen">×</button><img alt=""></div>
 <div id="buybar"><span><b>TonFluss</b> · 89 € einmalig</span><a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">Kaufen</a></div>
 <script>
 (()=>{
@@ -379,11 +637,12 @@ function sync(){
   if(cur!==heroBtn)lyric.innerHTML='';
 }
 async function toggle(b){
-  status.textContent='';ensureAnalyser();if(ctx&&ctx.state==='suspended')ctx.resume();
+  window.dispatchEvent(new Event('tf-stop-prod'));status.textContent='';ensureAnalyser();if(ctx&&ctx.state==='suspended')ctx.resume();
   if(b===cur&&!audio.paused){audio.pause();return}
   if(b!==cur){if(cur){cur.classList.remove('started');cur.querySelector('.sample-wave')?.style.setProperty('--p','0%')}cur=b;audio.src=b.dataset.src;b.classList.add('started')}
   try{await audio.play()}catch(e){if(e.name!=='AbortError')status.textContent='Die Hörprobe konnte nicht geladen werden. Bitte versuche es erneut.'}
 }
+addEventListener('tf-stop',()=>audio.pause());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){e.preventDefault();toggle(b)}});
 ['playing','pause','ended','error'].forEach(ev=>audio.addEventListener(ev,sync));
 audio.addEventListener('timeupdate',()=>{if(!cur||!isFinite(audio.duration))return;const f=audio.currentTime/audio.duration;
@@ -409,6 +668,13 @@ function tabs(list,onSel){const ts=[...list.querySelectorAll('[role=tab]')];
 const win=tabs(document.querySelector('.wside'));
 let auto=!RM;win.ts.forEach(t=>t.addEventListener('click',()=>auto=false));
 setInterval(()=>{if(!auto||document.hidden)return;const i=win.ts.findIndex(t=>t.getAttribute('aria-selected')==='true');win.sel(win.ts[(i+1)%win.ts.length])},6500);
+
+
+// Echte Screenshots: Tabs + Vergrößern
+const st=tabs(document.querySelector('.stabs'),t=>{document.querySelectorAll('.frame figure').forEach(f=>f.classList.toggle('on',f.id===t.getAttribute('aria-controls')));document.getElementById('scap').textContent=t.dataset.cap});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.frame figure').forEach(f=>f.addEventListener('click',()=>{lbi.src=f.dataset.full;lbi.alt=f.querySelector('img').alt;lb.classList.add('on');lb.querySelector('button').focus()}));
+const closeLb=()=>lb.classList.remove('on');lb.addEventListener('click',closeLb);addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
 
 // Läufe: Fortschritt läuft live weiter
 const jobs=[...document.querySelectorAll('.job[data-p]')];
@@ -457,6 +723,53 @@ const bar=document.getElementById('buybar'),prog=document.getElementById('progre
 addEventListener('scroll',()=>{const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${H>0?y/H:0})`;
   bar.classList.toggle('show',y>innerHeight*.8&&y<H-innerHeight*.5);
   let a=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)a=i});links.forEach((l,i)=>l.classList.toggle('on',i===a))},{passive:true});
+})();
+</script>
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tabsOf(list,cb){const ts=[...list.querySelectorAll('[role=tab]')];
+ const sel=t=>{ts.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;const p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on});cb&&cb(t)};
+ ts.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=ts[(i+(e.key==='ArrowRight'?1:-1)+ts.length)%ts.length];sel(n);n.focus()}})});return sel}
+// Produktionen mit mitlaufenden Untertiteln
+const PR=JSON.parse(document.getElementById('prods').textContent);
+const pa=new Audio();pa.preload='none';let pcur=null;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function pRender(){if(!pcur)return;const el=pcur.el,d=PR[pcur.i],t=pa.currentTime;
+ const k=d.chunks.findIndex(c=>t>=c.start&&t<c.end+0.45),c=d.chunks[k>=0?k:0],n=d.chunks[(k>=0?k:0)+1];
+ el.querySelector('.emo').textContent=c.emotion?'['+c.emotion+']':'[neutral]';el.querySelector('.line').textContent=c.text;el.querySelector('.next').textContent=n?n.text:'';
+ el.querySelector('.ptrack').style.setProperty('--p',(t/d.dur*100)+'%');el.querySelector('.cur').textContent=fmt(t)}
+function pSync(){document.querySelectorAll('.pbtn').forEach(b=>{const on=pcur&&pcur.el.contains(b)&&!pa.paused&&!pa.ended;b.querySelector('path').setAttribute('d',on?'M6 5h4v14H6zm8 0h4v14h-4z':'M8 5v14l11-7z');b.setAttribute('aria-label',on?'Pause':'Abspielen')})}
+document.querySelectorAll('.prod').forEach((el,i)=>{
+ el.querySelector('.pbtn').addEventListener('click',()=>{window.dispatchEvent(new Event('tf-stop'));
+  if(pcur&&pcur.i===i&&!pa.paused){pa.pause();return}if(!pcur||pcur.i!==i){pcur={el,i};pa.src=el.dataset.psrc}pa.play().catch(()=>{})});
+ el.querySelector('.ptrack').addEventListener('click',e=>{if(!pcur||pcur.i!==i)return;const r=e.currentTarget.getBoundingClientRect();pa.currentTime=(e.clientX-r.left)/r.width*PR[i].dur});
+});
+['play','pause','ended'].forEach(ev=>pa.addEventListener(ev,pSync));pa.addEventListener('timeupdate',pRender);
+window.addEventListener('tf-stop-prod',()=>pa.pause());
+tabsOf(document.querySelector('.ptabs'),()=>{pa.pause()});
+// Zielgruppen
+tabsOf(document.querySelector('.atabs'));
+// Szenarien + Zielgruppen-Rechnung hängen am Kostenrechner
+const rate=document.getElementById('rate');
+function scen(){const r=+rate.value/100,eur=h=>Math.round(h*60*900/1000*r);
+ document.querySelectorAll('[data-hours]').forEach(el=>{const h=+el.dataset.hours,c=eur(h);
+  if(el.tagName==='TR'){el.children[2].textContent=c.toLocaleString('de-DE')+' €';el.children[3].textContent=c>89?'+'+(c-89).toLocaleString('de-DE')+' €':'–'}
+  else el.querySelector('.big').textContent=c.toLocaleString('de-DE')+' € pro Jahr';});
+ document.getElementById('be').textContent=Math.ceil(89/(60*900/1000*r))}
+rate.addEventListener('input',scen);scen();
+// Hardware-Check
+const ans={};const res=document.getElementById('hwres');
+document.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));ans[g.dataset.q]=b.dataset.v;hw()})));
+function hw(){const{os,gpu,ram}=ans;let c='',h='';
+ if(os==='nein'){c='bad';h='<b>Leider nicht kompatibel.</b>TonFluss läuft nur unter Windows 10 oder 11 mit 64 Bit.'}
+ else if(ram==='klein'){c='bad';h='<b>Zu wenig Arbeitsspeicher.</b>TonFluss braucht mindestens 16 GB Arbeitsspeicher.'}
+ else if(gpu==='weiss'){c='mid';h='<b>Finde deine Grafikkarte heraus:</b>Drück Strg + Umschalt + Esc, öffne „Leistung“ und klick auf „GPU“. Dort stehen Name und „Dedizierter GPU-Speicher“.'}
+ else if(gpu==='nv8'){c=os&&ram?'good':'mid';h='<b>'+(os&&ram?'Perfekt – dein PC ist bereit.':'Grafikkarte passt.')+'</b>Volle Geschwindigkeit auf der Grafikkarte, ideal für lange Projekte über Nacht. Die Geld-zurück-Zusage gilt.'}
+ else if(gpu){c='mid';h='<b>Läuft im CPU-Modus.</b>Ideal für kurze Clips bis etwa 10 Minuten Audio – rund 6–7 Minuten Rechenzeit pro Minute Audio auf einem 8-Kern-Prozessor. Für Hörbücher empfehlen wir eine NVIDIA-Karte ab 8 GB. Die Geld-zurück-Zusage gilt für die Mindestanforderungen (NVIDIA ab 8 GB).'}
+ else{h='<b>Wähle oben deine Ausstattung.</b>Das Ergebnis erscheint sofort.'}
+ res.className='res '+c;res.innerHTML=h}
+hw();
 })();
 </script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
