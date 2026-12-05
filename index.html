@@ -1,575 +1,99 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TonFluss – Stundenlange KI-Voiceovers, lokal auf deinem PC</title>
 <meta name="description" content="TonFluss vertont Hörbücher, Dokus und Kurse mit 300+ kommerziell nutzbaren KI-Stimmen – bis 10 Stunden am Stück, lokal auf deinem PC, einmal 89 €, kein Abo.">
-<meta name="theme-color" content="#071428">
+<meta name="theme-color" content="#f7f5f0">
 <meta property="og:title" content="TonFluss – Stundenlange KI-Voiceovers, lokal auf deinem PC">
 <meta property="og:description" content="300+ KI-Stimmen · bis 10 Stunden · lokal · kein Abo. Einmal kaufen, unbegrenzt vertonen.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tonflussdot.github.io/">
 <meta property="og:image" content="https://tonflussdot.github.io/img/og-300-plus.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://tonflussdot.github.io/">
-<link rel="icon" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://tonflussdot.github.io/"><link rel="icon" href="img/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-/* ── Designsystem: Nachtblau, ein Akzent (Cyan), eine Schriftfamilie ──
-   Abstände im 8er-Raster; zwischen Gruppen ≥ 2× innerhalb. */
-:root{
-  --bg:#071428; --bg2:#0b1c38; --card:#0f2344; --card2:#132a52;
-  --ink:#eef4ff; --mut:#9fb1cf; --dim:#6c7fa0;
-  --line:rgba(160,190,240,.14); --line2:rgba(160,190,240,.26);
-  --acc:#3fd8f2; --acc-soft:rgba(63,216,242,.13); --acc-ink:#03222b;
-  --font:"Plus Jakarta Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
-  --ease:cubic-bezier(.22,1,.36,1); --r:16px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-svg{display:block}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
-h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
-h2{font-size:clamp(32px,4.4vw,52px)}
-.acc{color:var(--acc)}
-.kicker{display:inline-block;font:600 13px var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
-.lead{color:var(--mut);font-size:clamp(17px,1.5vw,19px);max-width:58ch}
-section{padding:clamp(72px,9vw,112px) 0}
-.head{max-width:720px;margin-bottom:48px}
-.head.center{margin-inline:auto;text-align:center}.head.center .lead{margin-inline:auto}
-.head h2{margin-bottom:14px}
-/* sanftes Blau statt flachem Schwarz */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(900px 600px at 85% -10%,rgba(63,216,242,.12),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(70,110,255,.10),transparent 60%)}
-.alt{background:var(--bg2);border-block:1px solid var(--line)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:80px}a{color:inherit;text-decoration:none}svg{display:block}
+img{max-width:100%;display:block}button{font:inherit;color:inherit}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;transform:none}
+.vg[hidden]{display:none!important}.wv{display:flex;align-items:center;gap:2px}.wv i{flex:1;border-radius:2px;background:currentColor}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+#buybar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;gap:12px;padding:8px 8px 8px 16px;transform:translateY(150%);transition:transform .4s}
+#buybar.show{transform:none}@media(max-width:900px){#buybar{display:flex}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;font:700 16px var(--font);border:0;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
-.btn:active{transform:scale(.97)}
-.btn.pri{background:var(--acc);color:var(--acc-ink);box-shadow:0 10px 30px -12px rgba(63,216,242,.7)}
-.btn.pri:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(63,216,242,.85)}
-.btn.sec{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line2)}
-.btn.sec:hover{background:rgba(255,255,255,.1)}
-.btn svg{width:16px;height:16px;fill:currentColor}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+:root{--bg:#f7f5f0;--paper:#fff;--ink:#141a2b;--mut:#5e6577;--line:#e3dfd6;--acc:#0e7c86;--accs:#e2f1f1;--navy:#13224a}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.08}
+nav{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;height:68px;gap:28px}.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:19px}.brand img{width:30px;border-radius:8px}
+nav .l{margin-left:auto;display:flex;gap:26px;color:var(--mut);font-size:15px}nav .l a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:10px;font-weight:700;font-size:16px;transition:background .2s,transform .2s}
+.pri{background:var(--navy);color:#fff}.pri:hover{background:#0b1736;transform:translateY(-1px)}nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+.hero{padding:72px 0 80px}.hero .w{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.lab{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--acc);margin-bottom:18px}.lab::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.hero h1{font-size:clamp(40px,5.2vw,66px);margin-bottom:20px}.hero p{color:var(--mut);font-size:19px;margin-bottom:28px}
+.cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.link{font-weight:700;color:var(--acc);border-bottom:2px solid var(--accs)}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-top:32px;font-size:15px;color:var(--mut)}.trust span{display:flex;gap:8px}
+.ck{width:18px;height:18px;flex:none;margin-top:4px;stroke:var(--acc);fill:none;stroke-width:2.6}
+.card{background:var(--navy);color:#fff;border-radius:22px;padding:28px;box-shadow:0 40px 80px -40px rgba(19,34,74,.6)}
+.card .top{display:flex;justify-content:space-between;font-size:13px;color:#9fb0d6;margin-bottom:22px}
+.card blockquote{font-size:22px;line-height:1.45;margin-bottom:24px}
+.card .row{display:flex;align-items:center;gap:14px}.card .big{width:58px;height:58px;border-radius:50%;border:0;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}.card .big svg{width:20px;fill:currentColor}
+.card .wv{flex:1;height:36px;color:#5e74ad}.card .big.playing+.wv{color:#7fe3e9}.hero .card p{color:#fff;font-size:16px;margin:16px 0 0}.card b{display:block;color:#fff}.card small{color:#9fb0d6}
+.strip{background:var(--paper);border-block:1px solid var(--line)}.strip .w{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}.strip div{padding:26px 10px}.strip div+div{border-left:1px solid var(--line)}.strip b{display:block;font-size:28px;letter-spacing:-.03em}.strip span{color:var(--mut);font-size:14px}
+section{padding:100px 0}.sh{max-width:640px;margin-bottom:44px}.sh h2{font-size:clamp(32px,4vw,48px);margin-bottom:10px}.sh p{color:var(--mut);font-size:18px}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:4px;margin-bottom:22px}.tabs button{border:0;background:none;padding:9px 18px;border-radius:7px;font-weight:600;color:var(--mut);cursor:pointer}.tabs [aria-selected=true]{background:var(--navy);color:#fff}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.v{position:relative;display:grid;grid-template-columns:38px 1fr 80px 40px;gap:12px;align-items:center;text-align:left;padding:16px 18px;border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);background:none;cursor:pointer;transition:background .2s}
+.v:hover{background:#fbfaf7}.v.playing{background:var(--accs)}
+.vp{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--navy);display:grid;place-items:center}.vp svg{width:13px;fill:var(--navy)}.v.playing .vp{background:var(--navy)}.v.playing .vp svg{fill:#fff}
+.vn{font-weight:700}.vn small{display:block;font-size:12px;font-weight:500;color:var(--acc)}.v .wv{height:18px;color:#c9c4b8}.v.playing .wv{color:var(--acc)}.v time{font-size:13px;color:var(--mut);text-align:right}
+.v::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:var(--p,0);background:var(--acc)}
+.app{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}.app ol{list-style:none;counter-reset:s;margin-top:20px}.app li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.app li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--accs);color:var(--acc);display:grid;place-items:center;font-weight:700}.app li b{display:block}.app li span{color:var(--mut);font-size:15px}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(19,34,74,.45)}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.f{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px}.ic{width:28px;height:28px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}.f h3{font-size:19px;margin-bottom:6px}.f p{color:var(--mut);font-size:15.5px}
+.navy{background:var(--navy);color:#fff}.navy .sh p,.navy .q p{color:#b3c0de}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.q{border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:26px}.q h3{font-size:20px;margin-bottom:8px}
+.pw{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}.price{background:var(--paper);border:2px solid var(--navy);border-radius:20px;padding:40px}.amt{font-size:76px;font-weight:700;letter-spacing:-.05em;line-height:1}.amt small{font-size:20px;color:var(--mut);font-weight:500;letter-spacing:0}
+.price ul{list-style:none;margin:24px 0}.price li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.price .btn{width:100%}.fine{color:var(--mut);font-size:13.5px;margin-top:12px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}td{padding:15px 16px;border-bottom:1px solid var(--line)}td:first-child{color:var(--mut)}td:nth-child(2){font-weight:700;color:var(--acc)}td:nth-child(3){color:var(--mut)}
+.faq{max-width:800px}details{border-bottom:1px solid var(--line)}summary{padding:18px 0;font-weight:700;font-size:17px;display:flex;justify-content:space-between}summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}details[open] summary::after{content:"–"}details p{color:var(--mut);padding-bottom:18px}
+.end{background:var(--navy);color:#fff;text-align:center}.end h2{font-size:clamp(34px,4.6vw,58px);margin-bottom:24px}.end .btn{background:#fff;color:var(--navy)}
+footer{padding:48px 0 100px;color:var(--mut);font-size:14px}footer .w{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}footer h4,.fb{color:var(--ink);display:block;margin-bottom:8px}
+#buybar{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px -10px rgba(0,0,0,.2)}#buybar .btn{margin-left:auto;min-height:44px}
+@media(max-width:900px){nav .l{display:none}nav .brand{margin-right:auto}.hero .w,.app,.pw{grid-template-columns:1fr}.strip .w{grid-template-columns:1fr 1fr}.strip div:nth-child(3){border-left:0}.feats,.qa{grid-template-columns:1fr}footer .w{grid-template-columns:1fr}section{padding:70px 0}.v{grid-template-columns:38px 1fr 40px}.v .wv{display:none}.vg{grid-template-columns:1fr}.trust{grid-template-columns:1fr}.strip b{font-size:22px}table{table-layout:fixed;width:100%}th,td{padding:10px 6px!important;font-size:13px!important;overflow-wrap:anywhere;hyphens:auto}}
 
-/* Navigation */
-nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(7,20,40,.85);backdrop-filter:blur(14px);border-color:var(--line)}
-nav .wrap{display:flex;align-items:center;height:72px;gap:32px}
-.brand{display:flex;align-items:center;gap:10px;font:800 19px var(--font);letter-spacing:-.02em}
-.brand img{width:32px;height:32px;border-radius:8px}
-nav .links{display:flex;gap:28px;margin-left:auto;font-size:15px;font-weight:500;color:var(--mut)}
-nav .links a:hover{color:var(--ink)}
-nav .btn{min-height:42px;padding:0 18px;font-size:14.5px}
-
-/* Hero */
-.hero{padding:128px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--font);color:var(--mut);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 8px;margin-bottom:24px}
-.badge b{background:var(--acc);color:var(--acc-ink);border-radius:99px;padding:2px 9px;font-size:12px}
-.hero h1{font-size:clamp(42px,5.6vw,72px);margin-bottom:22px}
-.hero .lead{margin-bottom:32px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.price-hint{font-size:14px;color:var(--mut);margin-top:14px}
-.price-hint b{color:var(--ink)}
-.facts{display:grid;grid-template-columns:repeat(4,auto);gap:10px 26px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
-.facts span{display:flex;align-items:center;gap:8px;white-space:nowrap}
-.facts svg{width:16px;height:16px;flex:none;stroke:var(--acc);fill:none;stroke-width:2.2}
-
-/* Player-Karte (echte Hörprobe) */
-.player{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:22px;padding:24px;box-shadow:0 40px 90px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.02) inset}
-.p-top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
-.p-top .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
-.p-top{white-space:nowrap}.p-top .file{margin-left:auto;overflow:hidden;text-overflow:ellipsis;font:500 12px var(--mono);color:var(--dim)}
-.script{font:500 clamp(18px,1.7vw,21px)/1.5 var(--font);margin:22px 0 18px;min-height:4.5em}
-.script .w{color:var(--dim);transition:color .2s}
-.script .w.on{color:var(--ink)}
-.tagchip{font:500 12px var(--mono);color:var(--acc);background:var(--acc-soft);padding:3px 8px;border-radius:6px;margin-right:6px;vertical-align:2px}
-#scope{width:100%;height:84px;border-radius:12px;background:rgba(0,0,0,.18)}
-.p-bot{display:flex;align-items:center;gap:14px;margin-top:18px}
-.play{width:56px;height:56px;flex:none;border-radius:50%;border:0;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;cursor:pointer;transition:transform .2s var(--ease);box-shadow:0 8px 24px -8px rgba(63,216,242,.8)}
-.play:hover{transform:scale(1.06)}.play:active{transform:scale(.94)}
-.play svg{width:20px;height:20px;fill:currentColor}
-.p-bot .meta{font-size:14px;color:var(--mut);line-height:1.35}.p-bot .meta b{display:block;color:var(--ink);font-size:16px}
-.p-bot time{margin-left:auto;font:500 13px var(--mono);color:var(--dim)}
-
-/* Stimmen: Tabs + Karten */
-.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:28px}
-.tab{font:600 15px var(--font);color:var(--mut);background:none;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;transition:background .2s,color .2s}
-.tab span{font-weight:500;color:var(--dim);margin-left:6px}
-.tab[aria-selected=true]{background:var(--card2);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
-.tab[aria-selected=true] span{color:var(--acc)}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.vgrid[hidden]{display:none}
-.voice{--played:0%;position:relative;overflow:hidden;display:grid;grid-template-columns:44px 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:14px;row-gap:10px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font:700 16px/1.25 var(--font);cursor:pointer;transition:border-color .2s,background .2s,transform .2s var(--ease)}
-.voice:hover{border-color:var(--line2);background:var(--card2);transform:translateY(-2px)}
-.voice::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--played);background:var(--acc)}
-.voice .icon{grid-row:1/3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);transition:background .2s}
-.voice .icon svg{width:16px;height:16px;fill:var(--ink)}
-.voice:hover .icon{background:rgba(63,216,242,.2)}
-.voice[aria-pressed=true]{border-color:var(--acc);background:linear-gradient(180deg,rgba(63,216,242,.12),var(--card))}
-.voice[aria-pressed=true] .icon{background:var(--acc)}
-.voice[aria-pressed=true] .icon svg{fill:var(--acc-ink)}
-.voice-name{grid-column:2;min-width:0}
-.voice small{display:inline-block;margin-left:6px;font:600 11px var(--font);color:var(--acc);background:var(--acc-soft);border-radius:99px;padding:2px 8px;vertical-align:2px}
-.voice time{grid-column:3;grid-row:1;font:500 12px var(--mono);color:var(--dim)}
-.sample-wave{grid-column:2/4;grid-row:2;display:flex;align-items:center;gap:2px;height:20px;opacity:.4;transition:opacity .2s}
-.sample-wave i{flex:1;height:var(--h);background:var(--mut);border-radius:2px}
-.voice:hover .sample-wave{opacity:.7}
-.voice[aria-pressed=true] .sample-wave{opacity:1}.voice[aria-pressed=true] .sample-wave i{background:var(--acc)}
-.v-note{margin-top:20px;font-size:14.5px;color:var(--dim)}
-#audio-status:not(:empty){margin-top:12px;color:var(--mut)}
-
-/* Eine Nacht – Scroll-Szene */
-.night{padding:0}
-.night-track{height:260vh;position:relative}
-.night-stick{position:sticky;top:0;height:100svh;display:flex;align-items:center}
-.night-panel{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,72px);align-items:center;background:linear-gradient(160deg,var(--card2),var(--bg2));border:1px solid var(--line2);border-radius:28px;padding:clamp(28px,4.5vw,56px);box-shadow:0 50px 100px -50px rgba(0,0,0,.7)}
-.clock{font:800 clamp(64px,8.5vw,112px)/1 var(--font);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.clock-sub{color:var(--mut);margin-top:6px;font-size:15px}
-.steps{list-style:none;margin-top:28px;display:grid;gap:4px}
-.steps li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--dim);font-weight:600;font-size:15px;transition:background .3s,color .3s}
-.steps li time{font:500 13px var(--mono);width:46px}
-.steps li.on{background:var(--acc-soft);color:var(--ink)}.steps li.on time{color:var(--acc)}
-.steps li.done{color:var(--mut)}
-.beats{position:relative;min-height:300px}
-.beat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .5s var(--ease);pointer-events:none}
-.beat.on{opacity:1;transform:none}
-.beat h3{font-size:clamp(30px,3.6vw,46px);margin-bottom:16px}
-.beat p{color:var(--mut);font-size:18px;max-width:44ch}
-.beat .chip{align-self:flex-start;margin-top:22px;font:500 13px var(--mono);color:var(--acc);background:var(--acc-soft);border-radius:8px;padding:7px 12px}
-
-/* Skript-Demo */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:center}
-.split h2{margin-bottom:16px}
-.code{border:1px solid var(--line2);border-radius:var(--r);background:#061022;padding:28px;font:400 15px/2 var(--mono);color:#cfdcf5;box-shadow:0 30px 70px -40px rgba(0,0,0,.8)}
-.code .c{color:var(--dim)}.code .k{color:var(--acc)}.code .s{color:#ffd27a}
-
-/* Funktionen */
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:border-color .2s,transform .2s var(--ease)}
-.feat:hover{border-color:var(--line2);transform:translateY(-3px)}
-.feat .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--acc-soft);margin-bottom:18px}
-.feat .ic svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.feat h3{font-size:19px;letter-spacing:-.01em;margin-bottom:8px}
-.feat p{color:var(--mut);font-size:15.5px}
-
-/* Einwände */
-.objs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.obj{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
-.obj h3{font-size:20px;letter-spacing:-.01em;margin-bottom:12px}
-.obj p{color:var(--mut);font-size:15.5px}
-.obj p+p{margin-top:10px}
-.obj strong{color:var(--ink)}
-.req{display:grid;gap:8px;margin-top:14px}
-.req div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--mut)}
-.req b{color:var(--ink);display:block;font-size:14.5px}
-
-/* Vergleich */
-.cmp{border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--card)}
-table{width:100%;border-collapse:collapse}
-th,td{padding:18px 22px;text-align:left;border-bottom:1px solid var(--line);font-size:16px}
-tr:last-child td{border-bottom:0}
-th{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:rgba(255,255,255,.03)}
-th:nth-child(2){color:var(--acc)}
-td:first-child{color:var(--mut)}
-td:nth-child(2){font-weight:700;background:rgba(63,216,242,.05)}
-td:nth-child(3){color:var(--dim)}
-
-/* Preis */
-.price{max-width:980px;margin:0 auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,56px);align-items:center;border:1px solid rgba(63,216,242,.45);border-radius:24px;padding:clamp(28px,5vw,52px);background:radial-gradient(100% 100% at 0% 0%,rgba(63,216,242,.14),transparent 60%),var(--card);box-shadow:0 40px 90px -50px rgba(63,216,242,.5)}
-.amt{font:800 clamp(72px,9vw,104px)/1 var(--font);letter-spacing:-.05em}
-.amt small{font-size:.32em;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:6px}
-.amt-sub{color:var(--mut);margin-top:10px;font-size:15px}
-.price ul{list-style:none;margin-bottom:24px}
-.price li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
-.price li svg{width:18px;height:18px;flex:none;margin-top:3px;stroke:var(--acc);fill:none;stroke-width:2.4}
-.price .btn{width:100%;min-height:58px;font-size:17px}
-.fine{color:var(--dim);font-size:13.5px;margin-top:12px;text-align:center}
-
-/* FAQ */
-.faq{max-width:820px;margin:0 auto}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;transition:border-color .2s}
-details[open]{border-color:var(--line2)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font-weight:700;font-size:17px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(var(--acc),var(--acc)) center/100% 2px no-repeat,linear-gradient(var(--acc),var(--acc)) center/2px 100% no-repeat;transition:transform .3s var(--ease)}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mut);padding:0 22px 20px;max-width:70ch}
-
-/* Abschluss */
-.final{padding:24px 0 112px}
-.final-box{text-align:center;border:1px solid var(--line2);border-radius:28px;padding:clamp(48px,7vw,80px) 24px;background:radial-gradient(80% 120% at 50% 0%,rgba(63,216,242,.16),transparent 60%),var(--bg2)}
-.final-box h2{margin-bottom:14px}
-.final-box .lead{margin:0 auto 30px}
-footer{border-top:1px solid var(--line);padding:56px 0 110px;color:var(--mut);font-size:14px}
-footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-footer h4{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
-footer a{border-bottom:1px solid var(--line2)}
-
-/* Mobile Kaufleiste */
-.buybar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;gap:12px;background:rgba(11,28,56,.94);backdrop-filter:blur(12px);border:1px solid var(--line2);border-radius:16px;padding:8px 8px 8px 16px;transform:translateY(150%);transition:transform .4s var(--ease)}
-.buybar.show{transform:none}
-.buybar span{font-size:13.5px;color:var(--mut);line-height:1.25}.buybar b{color:var(--ink);display:block;font-size:15px}
-.buybar .btn{margin-left:auto;min-height:46px;padding:0 20px}
-
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.rv.in{opacity:1;transform:none}
-
-@media (max-width:1000px){
-  nav .links{display:none}nav .brand{margin-right:auto}
-  .hero .wrap,.split,.price,.night-panel{grid-template-columns:1fr}
-  .hero{padding-top:112px}
-  .facts{grid-template-columns:1fr 1fr}
-  .feats,.objs{grid-template-columns:1fr 1fr}
-  .night-panel{gap:20px}.steps{display:none}.beats{min-height:260px}
-  footer .wrap{grid-template-columns:1fr}
-  .buybar{display:flex}
-}
-@media (max-width:620px){
-  .feats,.objs{grid-template-columns:1fr}
-  .facts{grid-template-columns:1fr}
-  .vgrid{grid-template-columns:1fr 1fr;gap:8px}
-  .voice{grid-template-columns:36px 1fr;padding:12px;column-gap:10px;font-size:15px}.voice .icon{width:36px;height:36px;grid-row:1/3}.voice time{grid-column:2;grid-row:2}.sample-wave{display:none}.voice small{display:block;margin:4px 0 0;width:max-content}
-  .tabs{display:flex}.tab{flex:1}
-  th,td{padding:13px 10px;font-size:14px}
-  .night-track{height:220vh}
-  .clock{font-size:56px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
-  .night-track{height:auto}.night-stick{position:static;height:auto;padding:80px 0}
-  .beats{min-height:0}.beat{position:static;opacity:1;transform:none;margin-bottom:40px}
-}
-
-/* Echte App-Ansicht */
-.shot{padding:0 0 clamp(72px,9vw,112px)}
-.appwin{border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#f5f3ef;box-shadow:0 60px 120px -50px rgba(0,0,0,.9),0 0 0 6px rgba(255,255,255,.03)}
-.appbar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#e9e6e0;border-bottom:1px solid #d8d4cc;font:600 13px var(--font);color:#55524c}
-.appbar i{width:11px;height:11px;border-radius:50%;background:#cfcac1}
-.appbar span{margin-left:10px}
-.appwin img{display:block;width:100%;height:auto}
-.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
-.note{display:flex;gap:14px;align-items:flex-start;color:var(--mut);font-size:15.5px}
-.note b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
-.note .num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc);font:700 13px var(--font)}
-@media (max-width:1000px){.notes{grid-template-columns:1fr}}
-</style>
-<script type="application/ld+json">
+</style><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"TonFluss","operatingSystem":"Windows 10, Windows 11","applicationCategory":"MultimediaApplication","description":"Lokale KI-Sprachausgabe mit 300+ kommerziell nutzbaren Stimmen für Texte bis 10 Stunden.","offers":{"@type":"Offer","price":"89","priceCurrency":"EUR","url":"https://tonfluss.gumroad.com/l/tonfluss"}}
 </script>
-</head>
-<body>
-
-<nav id="nav"><div class="wrap">
-  <a class="brand" href="#top"><img src="img/icon.png" alt="">TonFluss</a>
-  <div class="links"><a href="#stimmen">Stimmen</a><a href="#ablauf">So funktioniert's</a><a href="#preis">Preis</a><a href="#faq">FAQ</a></div>
-  <a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">Kaufen · 89 €</a>
-</div></nav>
-
-<header class="hero" id="top"><div class="wrap">
-  <div class="rv in">
-    <div class="badge"><b>1.0</b>300+ kommerziell nutzbare KI-Stimmen</div>
-    <h1>Stundenlange Voiceovers. <span class="acc">Lokal auf deinem PC.</span></h1>
-    <p class="lead">TonFluss macht aus deinen Skripten natürlich klingende Sprache auf Deutsch und Englisch – bis zu 10 Stunden am Stück. Für Hörbücher, Dokus und Kurse. Ohne Abo, ohne Kosten pro Zeichen.</p>
-    <div class="cta">
-      <a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">TonFluss kaufen – 89 €</a>
-      <a class="btn sec" href="#stimmen"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Stimmen anhören</a>
-    </div>
-    <p class="price-hint"><b>Einmal 89 €</b> · danach unbegrenzt vertonen · 14 Tage Geld zurück</p>
-    <div class="facts">
-      <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Windows 10/11</span>
-      <span><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Mit oder ohne NVIDIA</span>
-      <span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Texte bleiben lokal</span>
-      <span><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Kommerziell nutzbar</span>
-    </div>
-  </div>
-
-  <div class="player rv in" aria-label="Hörbeispiel">
-    <div class="p-top"><span class="dot"></span>Hörprobe, unbearbeitet<span class="file">maximilian.wav</span></div>
-    <p class="script" id="script"><span class="tagchip">[erzählend]</span></p>
-    <canvas id="scope" aria-hidden="true"></canvas>
-    <div class="p-bot">
-      <button class="play" id="heroPlay" aria-label="Hörprobe Maximilian abspielen"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-      <div class="meta"><b>Maximilian</b>eine von 300+ Stimmen</div>
-      <time id="heroTime">0:09</time>
-    </div>
-  </div>
+</head><body>
+<nav><div class="w"><a class="brand" href="#"><img src="img/icon.png" alt="">TonFluss</a>
+<div class="l"><a href="#stimmen">Sprecher</a><a href="#app">Die App</a><a href="#preis">Preis</a><a href="#faq">FAQ</a></div><a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">Kaufen · 89 €</a></div></nav>
+<header class="hero"><div class="w">
+<div><span class="lab">Lokale KI-Sprachausgabe für Windows</span><h1>Professionelle Voiceovers für Hörbücher, Dokus und Kurse.</h1>
+<p>300+ Sprecherinnen und Sprecher auf Deutsch und Englisch. Bis zu 10 Stunden am Stück, direkt auf deinem PC – ohne Abo, ohne Kosten pro Zeichen.</p>
+<div class="cta"><a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">TonFluss kaufen – 89 €</a><a class="link" href="#stimmen">Sprecher anhören</a></div>
+<div class="trust"><span><svg viewBox="0 0 24 24" aria-hidden="true" class="ck"><path d="M5 12l5 5L20 7"/></svg>Einmalzahlung</span><span><svg viewBox="0 0 24 24" aria-hidden="true" class="ck"><path d="M5 12l5 5L20 7"/></svg>14 Tage Geld zurück</span><span><svg viewBox="0 0 24 24" aria-hidden="true" class="ck"><path d="M5 12l5 5L20 7"/></svg>Mit oder ohne NVIDIA</span><span><svg viewBox="0 0 24 24" aria-hidden="true" class="ck"><path d="M5 12l5 5L20 7"/></svg>Kommerziell nutzbar</span></div></div>
+<div class="card rv in"><div class="top"><span>Hörprobe · unbearbeitet</span><span>DE</span></div>
+<blockquote>„An diesem Abend ahnte noch niemand, dass ein einziger Anruf alles verändern würde.“</blockquote>
+<div class="row"><button class="big" data-src="audio/TonFluss_Maximilian.mp3" aria-label="Hörprobe Maximilian"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="wv" data-seed="Maximilian-hero" data-bars="40" aria-hidden="true"></span></div>
+<p><b>Maximilian</b><small>Erzähler · eine von 300+ Stimmen</small></p></div>
 </div></header>
-
-<section class="shot" aria-label="So sieht TonFluss aus"><div class="wrap">
-  <div class="head center rv"><span class="kicker">Echte Ansicht der App</span><h2>So sieht TonFluss aus</h2><p class="lead">Keine Kommandozeile, kein Technik-Wissen: Text einfügen, Stimme wählen, starten. Die Vorabprüfung zeigt vorher, wie lang das Audio wird.</p></div>
-  <div class="appwin rv"><div class="appbar"><i></i><i></i><i></i><span>TonFluss · Neues Voiceover</span></div>
-    <img src="img/app-neues-voiceover.webp" width="1920" height="1200" loading="lazy" alt="TonFluss-Fenster „Neues Voiceover“: Projektname, Stimmenauswahl, Skript mit Emotions-Markierungen, Regler für Tempo, Pausen und Lautheit sowie die Vorabprüfung mit Blöcken, Audiolänge und Rechenzeit."></div>
-  <div class="notes">
-    <div class="note rv"><span class="num">1</span><div><b>Emotionen per Klick</b>Ruhig, staunend, geheimnisvoll – Markierung an der Cursorstelle einfügen.</div></div>
-    <div class="note rv"><span class="num">2</span><div><b>Feinregler für die Sprechweise</b>Tempo, Pausenlänge, Ausdruck und Lautheit für YouTube oder Hörbuch.</div></div>
-    <div class="note rv"><span class="num">3</span><div><b>Vorabprüfung</b>Blöcke, Audiolänge und Platzbedarf, bevor du startest.</div></div>
-  </div>
-</div></section>
-
-<section id="stimmen" class="alt"><div class="wrap">
-  <div class="head rv"><span class="kicker">Hörproben</span><h2>Hör dir die Stimmen an</h2><p class="lead">Unbearbeitete Ausgaben direkt aus TonFluss. Eine kleine Auswahl – im Paket stecken über 300 Stimmen.</p></div>
-  <div class="tabs" role="tablist" aria-label="Sprache">
-    <button class="tab" role="tab" id="tab-de" aria-controls="voices-de" aria-selected="true">Deutsch<span>13</span></button>
-    <button class="tab" role="tab" id="tab-en" aria-controls="voices-en" aria-selected="false" tabindex="-1">Englisch<span>13</span></button>
-  </div>
-  <div class="voice-groups">
-    <div class="vgrid" id="voices-de" role="tabpanel" aria-labelledby="tab-de">
-      <button type="button" class="voice" data-src="audio/TonFluss_Maximilian.mp3" aria-label="Maximilian anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Maximilian</span><span class="sample-wave" aria-hidden="true"><i style="--h:51%"></i><i style="--h:57%"></i><i style="--h:65%"></i><i style="--h:51%"></i><i style="--h:77%"></i><i style="--h:64%"></i><i style="--h:100%"></i><i style="--h:34%"></i><i style="--h:40%"></i><i style="--h:77%"></i><i style="--h:60%"></i><i style="--h:75%"></i><i style="--h:37%"></i><i style="--h:46%"></i><i style="--h:85%"></i><i style="--h:37%"></i><i style="--h:20%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:32%"></i><i style="--h:65%"></i><i style="--h:51%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:49%"></i><i style="--h:57%"></i><i style="--h:34%"></i><i style="--h:70%"></i><i style="--h:38%"></i><i style="--h:29%"></i><i style="--h:8%"></i></span><time>0:09</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Elisabet.mp3" aria-label="Elisabeth anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Elisabeth</span><span class="sample-wave" aria-hidden="true"><i style="--h:65%"></i><i style="--h:100%"></i><i style="--h:65%"></i><i style="--h:41%"></i><i style="--h:41%"></i><i style="--h:65%"></i><i style="--h:46%"></i><i style="--h:45%"></i><i style="--h:51%"></i><i style="--h:38%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:59%"></i><i style="--h:55%"></i><i style="--h:73%"></i><i style="--h:53%"></i><i style="--h:67%"></i><i style="--h:73%"></i><i style="--h:47%"></i><i style="--h:37%"></i><i style="--h:54%"></i><i style="--h:31%"></i><i style="--h:39%"></i><i style="--h:75%"></i><i style="--h:46%"></i><i style="--h:24%"></i><i style="--h:75%"></i><i style="--h:33%"></i><i style="--h:51%"></i><i style="--h:51%"></i><i style="--h:44%"></i><i style="--h:12%"></i></span><time>0:06</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Leonhard.mp3" aria-label="Leonhard anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Leonhard</span><span class="sample-wave" aria-hidden="true"><i style="--h:60%"></i><i style="--h:59%"></i><i style="--h:88%"></i><i style="--h:66%"></i><i style="--h:84%"></i><i style="--h:88%"></i><i style="--h:61%"></i><i style="--h:24%"></i><i style="--h:66%"></i><i style="--h:50%"></i><i style="--h:50%"></i><i style="--h:30%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:59%"></i><i style="--h:92%"></i><i style="--h:75%"></i><i style="--h:78%"></i><i style="--h:66%"></i><i style="--h:100%"></i><i style="--h:42%"></i><i style="--h:75%"></i><i style="--h:80%"></i><i style="--h:51%"></i><i style="--h:24%"></i><i style="--h:48%"></i><i style="--h:22%"></i><i style="--h:61%"></i><i style="--h:30%"></i><i style="--h:19%"></i><i style="--h:12%"></i></span><time>0:08</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Mia.mp3" aria-label="Mia anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Mia</span><span class="sample-wave" aria-hidden="true"><i style="--h:81%"></i><i style="--h:87%"></i><i style="--h:57%"></i><i style="--h:82%"></i><i style="--h:34%"></i><i style="--h:73%"></i><i style="--h:23%"></i><i style="--h:51%"></i><i style="--h:58%"></i><i style="--h:90%"></i><i style="--h:76%"></i><i style="--h:65%"></i><i style="--h:54%"></i><i style="--h:38%"></i><i style="--h:60%"></i><i style="--h:56%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:14%"></i><i style="--h:64%"></i><i style="--h:75%"></i><i style="--h:26%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:42%"></i><i style="--h:67%"></i><i style="--h:100%"></i><i style="--h:77%"></i><i style="--h:88%"></i><i style="--h:13%"></i></span><time>0:09</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Buddha_Fest.mp3" aria-label="Martin anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Martin</span><span class="sample-wave" aria-hidden="true"><i style="--h:61%"></i><i style="--h:85%"></i><i style="--h:8%"></i><i style="--h:22%"></i><i style="--h:57%"></i><i style="--h:39%"></i><i style="--h:11%"></i><i style="--h:8%"></i><i style="--h:47%"></i><i style="--h:52%"></i><i style="--h:71%"></i><i style="--h:64%"></i><i style="--h:100%"></i><i style="--h:11%"></i><i style="--h:8%"></i><i style="--h:67%"></i><i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:52%"></i><i style="--h:42%"></i><i style="--h:59%"></i><i style="--h:66%"></i><i style="--h:8%"></i><i style="--h:21%"></i><i style="--h:46%"></i><i style="--h:38%"></i><i style="--h:35%"></i><i style="--h:39%"></i><i style="--h:29%"></i></span><time>0:08</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Erzaehler_Orion.mp3" aria-label="Jonas anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Jonas</span><span class="sample-wave" aria-hidden="true"><i style="--h:100%"></i><i style="--h:71%"></i><i style="--h:54%"></i><i style="--h:39%"></i><i style="--h:67%"></i><i style="--h:50%"></i><i style="--h:67%"></i><i style="--h:57%"></i><i style="--h:31%"></i><i style="--h:35%"></i><i style="--h:28%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:45%"></i><i style="--h:94%"></i><i style="--h:66%"></i><i style="--h:54%"></i><i style="--h:52%"></i><i style="--h:31%"></i><i style="--h:36%"></i><i style="--h:36%"></i><i style="--h:38%"></i><i style="--h:36%"></i><i style="--h:16%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:39%"></i><i style="--h:53%"></i><i style="--h:20%"></i><i style="--h:26%"></i><i style="--h:27%"></i><i style="--h:10%"></i></span><time>0:08</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Konrad.mp3" aria-label="Konrad anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Konrad</span><span class="sample-wave" aria-hidden="true"><i style="--h:47%"></i><i style="--h:36%"></i><i style="--h:47%"></i><i style="--h:63%"></i><i style="--h:32%"></i><i style="--h:16%"></i><i style="--h:30%"></i><i style="--h:14%"></i><i style="--h:8%"></i><i style="--h:28%"></i><i style="--h:26%"></i><i style="--h:53%"></i><i style="--h:19%"></i><i style="--h:22%"></i><i style="--h:15%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:100%"></i><i style="--h:41%"></i><i style="--h:34%"></i><i style="--h:33%"></i><i style="--h:37%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:15%"></i><i style="--h:42%"></i><i style="--h:25%"></i><i style="--h:8%"></i><i style="--h:18%"></i><i style="--h:20%"></i><i style="--h:14%"></i><i style="--h:13%"></i></span><time>0:10</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Felix.mp3" aria-label="Felix anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Felix</span><span class="sample-wave" aria-hidden="true"><i style="--h:16%"></i><i style="--h:31%"></i><i style="--h:49%"></i><i style="--h:21%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:48%"></i><i style="--h:100%"></i><i style="--h:58%"></i><i style="--h:75%"></i><i style="--h:64%"></i><i style="--h:31%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:64%"></i><i style="--h:60%"></i><i style="--h:49%"></i><i style="--h:33%"></i><i style="--h:30%"></i><i style="--h:31%"></i><i style="--h:56%"></i><i style="--h:39%"></i><i style="--h:45%"></i><i style="--h:28%"></i><i style="--h:50%"></i><i style="--h:30%"></i><i style="--h:42%"></i><i style="--h:21%"></i><i style="--h:9%"></i></span><time>0:09</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Gregor.mp3" aria-label="Gregor anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Gregor</span><span class="sample-wave" aria-hidden="true"><i style="--h:70%"></i><i style="--h:100%"></i><i style="--h:73%"></i><i style="--h:62%"></i><i style="--h:47%"></i><i style="--h:27%"></i><i style="--h:61%"></i><i style="--h:42%"></i><i style="--h:36%"></i><i style="--h:15%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:47%"></i><i style="--h:74%"></i><i style="--h:54%"></i><i style="--h:46%"></i><i style="--h:33%"></i><i style="--h:14%"></i><i style="--h:8%"></i><i style="--h:42%"></i><i style="--h:49%"></i><i style="--h:29%"></i><i style="--h:73%"></i><i style="--h:29%"></i><i style="--h:26%"></i><i style="--h:21%"></i><i style="--h:47%"></i><i style="--h:30%"></i><i style="--h:27%"></i><i style="--h:20%"></i><i style="--h:13%"></i></span><time>0:10</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Stefan.mp3" aria-label="Stefan anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Stefan</span><span class="sample-wave" aria-hidden="true"><i style="--h:94%"></i><i style="--h:80%"></i><i style="--h:44%"></i><i style="--h:66%"></i><i style="--h:100%"></i><i style="--h:61%"></i><i style="--h:86%"></i><i style="--h:30%"></i><i style="--h:9%"></i><i style="--h:8%"></i><i style="--h:51%"></i><i style="--h:51%"></i><i style="--h:58%"></i><i style="--h:47%"></i><i style="--h:31%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:82%"></i><i style="--h:42%"></i><i style="--h:91%"></i><i style="--h:47%"></i><i style="--h:44%"></i><i style="--h:61%"></i><i style="--h:28%"></i><i style="--h:48%"></i><i style="--h:41%"></i><i style="--h:8%"></i><i style="--h:39%"></i><i style="--h:37%"></i><i style="--h:14%"></i><i style="--h:17%"></i></span><time>0:10</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Amira.mp3" aria-label="Amira anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Amira</span><span class="sample-wave" aria-hidden="true"><i style="--h:57%"></i><i style="--h:78%"></i><i style="--h:100%"></i><i style="--h:55%"></i><i style="--h:37%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:46%"></i><i style="--h:60%"></i><i style="--h:35%"></i><i style="--h:47%"></i><i style="--h:28%"></i><i style="--h:54%"></i><i style="--h:52%"></i><i style="--h:8%"></i><i style="--h:36%"></i><i style="--h:14%"></i><i style="--h:54%"></i><i style="--h:29%"></i><i style="--h:47%"></i><i style="--h:77%"></i><i style="--h:55%"></i><i style="--h:34%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:62%"></i><i style="--h:74%"></i><i style="--h:33%"></i><i style="--h:43%"></i><i style="--h:40%"></i><i style="--h:45%"></i><i style="--h:21%"></i></span><time>0:12</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Emil.mp3" aria-label="Emil (Kind) anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Emil <small>(Kind)</small></span><span class="sample-wave" aria-hidden="true"><i style="--h:70%"></i><i style="--h:100%"></i><i style="--h:71%"></i><i style="--h:29%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:50%"></i><i style="--h:60%"></i><i style="--h:77%"></i><i style="--h:83%"></i><i style="--h:81%"></i><i style="--h:40%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:53%"></i><i style="--h:92%"></i><i style="--h:75%"></i><i style="--h:87%"></i><i style="--h:52%"></i><i style="--h:66%"></i><i style="--h:89%"></i><i style="--h:66%"></i><i style="--h:89%"></i><i style="--h:67%"></i><i style="--h:95%"></i><i style="--h:87%"></i><i style="--h:61%"></i><i style="--h:49%"></i><i style="--h:17%"></i><i style="--h:8%"></i></span><time>0:06</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Anna.mp3" aria-label="Anna (Kind) anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Anna <small>(Kind)</small></span><span class="sample-wave" aria-hidden="true"><i style="--h:92%"></i><i style="--h:66%"></i><i style="--h:100%"></i><i style="--h:50%"></i><i style="--h:11%"></i><i style="--h:8%"></i><i style="--h:79%"></i><i style="--h:82%"></i><i style="--h:55%"></i><i style="--h:69%"></i><i style="--h:57%"></i><i style="--h:51%"></i><i style="--h:32%"></i><i style="--h:37%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:61%"></i><i style="--h:59%"></i><i style="--h:69%"></i><i style="--h:45%"></i><i style="--h:71%"></i><i style="--h:59%"></i><i style="--h:47%"></i><i style="--h:8%"></i><i style="--h:52%"></i><i style="--h:38%"></i><i style="--h:76%"></i><i style="--h:43%"></i><i style="--h:95%"></i><i style="--h:50%"></i><i style="--h:40%"></i><i style="--h:17%"></i></span><time>0:08</time></button>
-    </div>
-    <div class="vgrid" id="voices-en" role="tabpanel" aria-labelledby="tab-en" hidden>
-      <button type="button" class="voice" data-src="audio/TonFluss_Mia_Rose.mp3" aria-label="Rose anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Rose</span><span class="sample-wave" aria-hidden="true"><i style="--h:43%"></i><i style="--h:65%"></i><i style="--h:64%"></i><i style="--h:43%"></i><i style="--h:55%"></i><i style="--h:66%"></i><i style="--h:60%"></i><i style="--h:22%"></i><i style="--h:73%"></i><i style="--h:88%"></i><i style="--h:22%"></i><i style="--h:88%"></i><i style="--h:36%"></i><i style="--h:28%"></i><i style="--h:34%"></i><i style="--h:50%"></i><i style="--h:29%"></i><i style="--h:32%"></i><i style="--h:28%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:71%"></i><i style="--h:74%"></i><i style="--h:81%"></i><i style="--h:50%"></i><i style="--h:12%"></i><i style="--h:40%"></i><i style="--h:100%"></i><i style="--h:93%"></i><i style="--h:54%"></i><i style="--h:60%"></i><i style="--h:35%"></i></span><time>0:09</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Rachel.mp3" aria-label="Rachel anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Rachel</span><span class="sample-wave" aria-hidden="true"><i style="--h:21%"></i><i style="--h:76%"></i><i style="--h:87%"></i><i style="--h:54%"></i><i style="--h:54%"></i><i style="--h:51%"></i><i style="--h:39%"></i><i style="--h:38%"></i><i style="--h:34%"></i><i style="--h:23%"></i><i style="--h:80%"></i><i style="--h:75%"></i><i style="--h:13%"></i><i style="--h:22%"></i><i style="--h:21%"></i><i style="--h:59%"></i><i style="--h:31%"></i><i style="--h:9%"></i><i style="--h:8%"></i><i style="--h:35%"></i><i style="--h:100%"></i><i style="--h:49%"></i><i style="--h:69%"></i><i style="--h:40%"></i><i style="--h:16%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:34%"></i><i style="--h:59%"></i><i style="--h:67%"></i><i style="--h:61%"></i><i style="--h:13%"></i></span><time>0:08</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Ryan.mp3" aria-label="Ryan anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Ryan</span><span class="sample-wave" aria-hidden="true"><i style="--h:90%"></i><i style="--h:81%"></i><i style="--h:62%"></i><i style="--h:23%"></i><i style="--h:100%"></i><i style="--h:47%"></i><i style="--h:39%"></i><i style="--h:45%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:51%"></i><i style="--h:63%"></i><i style="--h:55%"></i><i style="--h:73%"></i><i style="--h:57%"></i><i style="--h:26%"></i><i style="--h:39%"></i><i style="--h:28%"></i><i style="--h:36%"></i><i style="--h:9%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:36%"></i><i style="--h:72%"></i><i style="--h:47%"></i><i style="--h:16%"></i><i style="--h:33%"></i><i style="--h:36%"></i><i style="--h:27%"></i><i style="--h:29%"></i><i style="--h:53%"></i><i style="--h:14%"></i></span><time>0:07</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Julian.mp3" aria-label="Julian anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Julian</span><span class="sample-wave" aria-hidden="true"><i style="--h:75%"></i><i style="--h:95%"></i><i style="--h:85%"></i><i style="--h:86%"></i><i style="--h:87%"></i><i style="--h:50%"></i><i style="--h:73%"></i><i style="--h:100%"></i><i style="--h:41%"></i><i style="--h:66%"></i><i style="--h:22%"></i><i style="--h:67%"></i><i style="--h:17%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:40%"></i><i style="--h:68%"></i><i style="--h:96%"></i><i style="--h:46%"></i><i style="--h:74%"></i><i style="--h:39%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:41%"></i><i style="--h:75%"></i><i style="--h:54%"></i><i style="--h:70%"></i><i style="--h:76%"></i><i style="--h:63%"></i><i style="--h:8%"></i></span><time>0:08</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Gabriel.mp3" aria-label="Gabriel anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Gabriel</span><span class="sample-wave" aria-hidden="true"><i style="--h:46%"></i><i style="--h:99%"></i><i style="--h:100%"></i><i style="--h:51%"></i><i style="--h:52%"></i><i style="--h:57%"></i><i style="--h:17%"></i><i style="--h:12%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:83%"></i><i style="--h:66%"></i><i style="--h:29%"></i><i style="--h:49%"></i><i style="--h:46%"></i><i style="--h:9%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:22%"></i><i style="--h:76%"></i><i style="--h:73%"></i><i style="--h:13%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:53%"></i><i style="--h:89%"></i><i style="--h:56%"></i><i style="--h:50%"></i><i style="--h:53%"></i><i style="--h:28%"></i><i style="--h:28%"></i><i style="--h:10%"></i></span><time>0:09</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Victoria.mp3" aria-label="Victoria anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Victoria</span><span class="sample-wave" aria-hidden="true"><i style="--h:76%"></i><i style="--h:100%"></i><i style="--h:86%"></i><i style="--h:34%"></i><i style="--h:67%"></i><i style="--h:67%"></i><i style="--h:34%"></i><i style="--h:42%"></i><i style="--h:35%"></i><i style="--h:34%"></i><i style="--h:42%"></i><i style="--h:18%"></i><i style="--h:18%"></i><i style="--h:28%"></i><i style="--h:19%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:56%"></i><i style="--h:72%"></i><i style="--h:25%"></i><i style="--h:38%"></i><i style="--h:78%"></i><i style="--h:41%"></i><i style="--h:36%"></i><i style="--h:21%"></i><i style="--h:24%"></i><i style="--h:29%"></i><i style="--h:36%"></i><i style="--h:21%"></i><i style="--h:8%"></i></span><time>0:06</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Conrad.mp3" aria-label="Conrad anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Conrad</span><span class="sample-wave" aria-hidden="true"><i style="--h:82%"></i><i style="--h:38%"></i><i style="--h:66%"></i><i style="--h:87%"></i><i style="--h:66%"></i><i style="--h:72%"></i><i style="--h:62%"></i><i style="--h:19%"></i><i style="--h:45%"></i><i style="--h:78%"></i><i style="--h:55%"></i><i style="--h:60%"></i><i style="--h:35%"></i><i style="--h:52%"></i><i style="--h:18%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:100%"></i><i style="--h:70%"></i><i style="--h:61%"></i><i style="--h:75%"></i><i style="--h:13%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:28%"></i><i style="--h:87%"></i><i style="--h:9%"></i><i style="--h:8%"></i><i style="--h:55%"></i><i style="--h:67%"></i><i style="--h:35%"></i><i style="--h:10%"></i></span><time>0:08</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Elias.mp3" aria-label="Elias anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Elias</span><span class="sample-wave" aria-hidden="true"><i style="--h:100%"></i><i style="--h:50%"></i><i style="--h:11%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:65%"></i><i style="--h:75%"></i><i style="--h:72%"></i><i style="--h:74%"></i><i style="--h:82%"></i><i style="--h:60%"></i><i style="--h:26%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:20%"></i><i style="--h:46%"></i><i style="--h:67%"></i><i style="--h:57%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:49%"></i><i style="--h:77%"></i><i style="--h:43%"></i><i style="--h:53%"></i><i style="--h:26%"></i><i style="--h:16%"></i><i style="--h:40%"></i><i style="--h:60%"></i><i style="--h:36%"></i><i style="--h:38%"></i><i style="--h:8%"></i></span><time>0:10</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Simon.mp3" aria-label="Simon anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Simon</span><span class="sample-wave" aria-hidden="true"><i style="--h:67%"></i><i style="--h:46%"></i><i style="--h:40%"></i><i style="--h:60%"></i><i style="--h:70%"></i><i style="--h:67%"></i><i style="--h:95%"></i><i style="--h:68%"></i><i style="--h:100%"></i><i style="--h:87%"></i><i style="--h:59%"></i><i style="--h:56%"></i><i style="--h:88%"></i><i style="--h:52%"></i><i style="--h:76%"></i><i style="--h:39%"></i><i style="--h:19%"></i><i style="--h:8%"></i><i style="--h:17%"></i><i style="--h:48%"></i><i style="--h:99%"></i><i style="--h:55%"></i><i style="--h:59%"></i><i style="--h:36%"></i><i style="--h:8%"></i><i style="--h:27%"></i><i style="--h:49%"></i><i style="--h:57%"></i><i style="--h:80%"></i><i style="--h:87%"></i><i style="--h:34%"></i><i style="--h:8%"></i></span><time>0:08</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Tabitha.mp3" aria-label="Tabitha anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Tabitha</span><span class="sample-wave" aria-hidden="true"><i style="--h:91%"></i><i style="--h:42%"></i><i style="--h:8%"></i><i style="--h:100%"></i><i style="--h:94%"></i><i style="--h:84%"></i><i style="--h:60%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:24%"></i><i style="--h:31%"></i><i style="--h:68%"></i><i style="--h:51%"></i><i style="--h:67%"></i><i style="--h:43%"></i><i style="--h:56%"></i><i style="--h:69%"></i><i style="--h:50%"></i><i style="--h:59%"></i><i style="--h:51%"></i><i style="--h:91%"></i><i style="--h:46%"></i><i style="--h:12%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:31%"></i><i style="--h:39%"></i><i style="--h:45%"></i><i style="--h:77%"></i><i style="--h:32%"></i><i style="--h:75%"></i><i style="--h:35%"></i></span><time>0:07</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Ben.mp3" aria-label="Ben anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Ben</span><span class="sample-wave" aria-hidden="true"><i style="--h:94%"></i><i style="--h:83%"></i><i style="--h:100%"></i><i style="--h:23%"></i><i style="--h:89%"></i><i style="--h:15%"></i><i style="--h:8%"></i><i style="--h:44%"></i><i style="--h:81%"></i><i style="--h:47%"></i><i style="--h:37%"></i><i style="--h:78%"></i><i style="--h:41%"></i><i style="--h:48%"></i><i style="--h:54%"></i><i style="--h:46%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:14%"></i><i style="--h:73%"></i><i style="--h:60%"></i><i style="--h:96%"></i><i style="--h:36%"></i><i style="--h:93%"></i><i style="--h:69%"></i><i style="--h:53%"></i><i style="--h:44%"></i><i style="--h:64%"></i><i style="--h:51%"></i><i style="--h:48%"></i><i style="--h:47%"></i><i style="--h:8%"></i></span><time>0:08</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Little_Samuel.mp3" aria-label="Samuel (Kind) anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Samuel <small>(Kind)</small></span><span class="sample-wave" aria-hidden="true"><i style="--h:83%"></i><i style="--h:67%"></i><i style="--h:64%"></i><i style="--h:68%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:83%"></i><i style="--h:100%"></i><i style="--h:29%"></i><i style="--h:15%"></i><i style="--h:100%"></i><i style="--h:47%"></i><i style="--h:58%"></i><i style="--h:58%"></i><i style="--h:39%"></i><i style="--h:44%"></i><i style="--h:10%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:53%"></i><i style="--h:63%"></i><i style="--h:48%"></i><i style="--h:90%"></i><i style="--h:79%"></i><i style="--h:62%"></i><i style="--h:70%"></i><i style="--h:30%"></i><i style="--h:80%"></i><i style="--h:55%"></i><i style="--h:65%"></i><i style="--h:95%"></i><i style="--h:58%"></i></span><time>0:06</time></button>
-      <button type="button" class="voice" data-src="audio/TonFluss_Lily.mp3" aria-label="Lily (Kind) anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="voice-name">Lily <small>(Kind)</small></span><span class="sample-wave" aria-hidden="true"><i style="--h:42%"></i><i style="--h:50%"></i><i style="--h:64%"></i><i style="--h:97%"></i><i style="--h:100%"></i><i style="--h:69%"></i><i style="--h:25%"></i><i style="--h:73%"></i><i style="--h:75%"></i><i style="--h:36%"></i><i style="--h:65%"></i><i style="--h:15%"></i><i style="--h:8%"></i><i style="--h:50%"></i><i style="--h:78%"></i><i style="--h:59%"></i><i style="--h:32%"></i><i style="--h:78%"></i><i style="--h:62%"></i><i style="--h:19%"></i><i style="--h:13%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:14%"></i><i style="--h:40%"></i><i style="--h:90%"></i><i style="--h:86%"></i><i style="--h:33%"></i><i style="--h:19%"></i><i style="--h:41%"></i><i style="--h:11%"></i></span><time>0:06</time></button>
-    </div>
-  </div>
-  <p id="audio-status" role="status"></p>
-</div></section>
-
-<section class="night" id="ablauf" aria-label="Eine Nacht mit TonFluss">
-  <div class="night-track" id="nightTrack">
-    <div class="night-stick"><div class="wrap" style="width:100%">
-      <div class="night-panel">
-        <div>
-          <span class="kicker">Eine Nacht mit TonFluss</span>
-          <div class="clock" id="clock">22:00</div>
-          <div class="clock-sub" id="clockSub">Du startest die Warteschlange</div>
-          <ol class="steps" id="steps">
-            <li class="on"><time>22:00</time>Skripte einreihen</li>
-            <li><time>01:40</time>Selbstprüfung</li>
-            <li><time>03:10</time>Neustart überstanden</li>
-            <li><time>07:00</time>Alles fertig</li>
-          </ol>
-        </div>
-        <div class="beats">
-          <div class="beat on" data-s="Du startest die Warteschlange"><h3>Drei Skripte. <span class="acc">Ein Klick.</span></h3>
-            <p>Hörbuch, Doku-Folge und Podcast-Intro in die Warteschlange legen, Stimmen zuordnen, starten. Danach musst du nichts mehr tun.</p><span class="chip">Warteschlange · 3 Aufträge</span></div>
-          <div class="beat" data-s="Jeder Abschnitt wird gegengehört"><h3>Nichts wird <span class="acc">verschluckt.</span></h3>
-            <p>TonFluss hört jeden Abschnitt automatisch gegen. Fehlt ein Wort, wird der Satz neu erzeugt – nie still übernommen.</p><span class="chip">Abschnitt neu erzeugt</span></div>
-          <div class="beat" data-s="Windows-Update, Neustart"><h3>Neustart? <span class="acc">Kein Problem.</span></h3>
-            <p>Absturz, Stromausfall oder Windows-Update: TonFluss macht genau dort weiter, wo es aufgehört hat. Kein Neuanfang nach Stunden.</p><span class="chip">fortgesetzt bei Kapitel 9</span></div>
-          <div class="beat" data-s="Alles fertig für den Schnitt"><h3>Morgens liegt <span class="acc">alles bereit.</span></h3>
-            <p>WAV, FLAC oder MP3, auf YouTube-Lautheit gemastert, dazu Untertitel als SRT und VTT mit Zeitmarken.</p><span class="chip">WAV · SRT · VTT</span></div>
-        </div>
-      </div>
-    </div></div>
-  </div>
-</section>
-
-<section><div class="wrap split">
-  <div class="rv">
-    <span class="kicker">Regie im Text</span>
-    <h2>Du schreibst. <span class="acc">TonFluss spricht.</span></h2>
-    <p class="lead">Kurze Markierungen im Skript steuern Stimmung, Pausen und Sprecher – Satz für Satz. Dialoge mit mehreren Figuren landen in einer einzigen Datei.</p>
-  </div>
-  <div class="code rv"><span class="c"># skript.txt</span><br><span class="k">[ruhig]</span> Am Anfang war nur Stille.<br><span class="k">[pause=1.5]</span><br><span class="k">[staunend]</span> Doch dann geschah etwas Unerwartetes.<br><br><span class="s">LEA:</span> Hast du das auch gehört?<br><span class="s">JONAS:</span> <span class="k">[leise]</span> Ja … es kam von dort.</div>
-</div></section>
-
-<section id="funktionen" class="alt"><div class="wrap">
-  <div class="head center rv"><span class="kicker">Funktionen</span><h2>Gebaut für lange Projekte</h2><p class="lead">Ganze Bücher, Kursreihen, Staffeln – dafür, wo Cloud-Tools teuer werden.</p></div>
-  <div class="feats">
-    <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><h3>Bis 10 Stunden am Stück</h3><p>Ganze Hörbücher in einem Lauf – mit Restzeitanzeige und Fortsetzen nach jedem Abbruch.</p></div>
-    <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Warteschlange</h3><p>Mehrere Skripte einreihen, abends starten, morgens ist alles vertont.</p></div>
-    <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/></svg></div><h3>Emotionen per Tag</h3><p>[ruhig], [begeistert], [traurig], [geheimnisvoll] – die Stimmung folgt deinem Text.</p></div>
-    <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-3.5 3.5-5 6-5s5 1.5 6 5M14 15.3c.6-.2 1.3-.3 2-.3 2.5 0 5 1.5 6 5"/></svg></div><h3>Mehrere Sprecher</h3><p>Jede Figur bekommt ihre eigene Stimme – Dialoge und Hörspiele in einer Datei.</p></div>
-    <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Selbstprüfung</h3><p>Jeder Abschnitt wird gegengehört. Verschluckte Wörter werden neu erzeugt.</p></div>
-    <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg></div><h3>Fertig für den Schnitt</h3><p>WAV, FLAC, MP3 auf YouTube-Lautheit, plus Untertitel als SRT und VTT.</p></div>
-  </div>
-</div></section>
-
-<section id="bedenken"><div class="wrap">
-  <div class="head center rv"><span class="kicker">Bevor du kaufst</span><h2>Die drei häufigsten Fragen</h2></div>
-  <div class="objs">
-    <div class="obj rv"><h3>Läuft das auf meinem PC?</h3><p>Die Einrichtung erkennt deinen Rechner und wählt den passenden Modus. Windows 10/11 (64 Bit), 16 GB Arbeitsspeicher.</p>
-      <div class="req"><div><b>NVIDIA-Modus · empfohlen</b>Grafikkarte ab 8 GB · lange Projekte · 20 GB frei</div><div><b>CPU-Modus</b>jeder moderne PC · bis ca. 10 Min. Audio pro Lauf · 12 GB frei</div></div></div>
-    <div class="obj rv"><h3>Darf ich das kommerziell nutzen?</h3><p><strong>Ja.</strong> Für monetarisierte Videos, Podcasts, Hörbücher, Werbung und Kundenprojekte.</p><p>Alle Stimmen sind künstlich entworfen – keine ist der Klon einer realen Person.</p></div>
-    <div class="obj rv"><h3>Und wenn es nicht startet?</h3><p>Dann bekommst du <strong>innerhalb von 14 Tagen dein Geld zurück</strong>, wenn TonFluss trotz erfüllter Anforderungen nicht läuft.</p><p>Eine kurze Mail an <a href="mailto:tonfluss@proton.me" style="border-bottom:1px solid var(--line2)">tonfluss@proton.me</a> genügt.</p></div>
-  </div>
-</div></section>
-
-<section id="vergleich" class="alt"><div class="wrap">
-  <div class="head center rv"><span class="kicker">Vergleich</span><h2>Einmal zahlen statt pro Zeichen</h2><p class="lead">Cloud-Dienste rechnen nach Zeichen ab – bei langen Projekten wird das schnell teuer.</p></div>
-  <div class="cmp rv"><table>
-    <thead><tr><th></th><th>TonFluss</th><th>Typische Cloud-Abos</th></tr></thead>
-    <tbody>
-    <tr><td>Kosten</td><td>einmalig 89 €</td><td>monatlich, nach Zeichen</td></tr>
-    <tr><td>10 Stunden Audio</td><td>inklusive</td><td>oft nur in teuren Stufen</td></tr>
-    <tr><td>Lange Texte am Stück</td><td>ja, mit Fortsetzen</td><td>meist in Teilen</td></tr>
-    <tr><td>Warteschlange</td><td>ja</td><td>selten</td></tr>
-    <tr><td>Deine Texte</td><td>bleiben auf deinem PC</td><td>werden hochgeladen</td></tr>
-    <tr><td>Kommerzielle Nutzung</td><td>inklusive</td><td>je nach Tarif</td></tr>
-    </tbody>
-  </table></div>
-</div></section>
-
-<section id="preis"><div class="wrap">
-  <div class="price rv">
-    <div>
-      <span class="kicker">TonFluss 1.0</span>
-      <div class="amt">89 €<small>einmalig</small></div>
-      <p class="amt-sub">inkl. 19 % MwSt. (Deutschland) · kein Abo · keine Kosten pro Zeichen</p>
-    </div>
-    <div>
-      <ul>
-        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>300+ KI-Stimmen, kommerziell nutzbar</li>
-        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Texte bis 10 Stunden und mehr</li>
-        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Warteschlange &amp; Mehrsprecher</li>
-        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Emotions-Tags &amp; Selbstprüfung</li>
-        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>WAV, FLAC, MP3 + Untertitel</li>
-        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Bis 3 eigene PCs, 12 Monate Updates</li>
-      </ul>
-      <a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">Weiter zum sicheren Checkout</a>
-      <p class="fine">Zahlung über Gumroad · Karte, PayPal, Apple Pay · 14 Tage Geld zurück</p>
-    </div>
-  </div>
-</div></section>
-
-<section id="faq" class="alt"><div class="wrap">
-  <div class="head center rv"><span class="kicker">FAQ</span><h2>Häufige Fragen</h2></div>
-  <div class="faq">
-  <details><summary>Welche Hardware brauche ich?</summary><p>Windows 10 oder 11 (64 Bit) und 16 GB Arbeitsspeicher. TonFluss läuft in zwei Modi: Mit einer <strong>NVIDIA-Grafikkarte ab 8 GB</strong> (empfohlen, auch für Projekte über viele Stunden, 20 GB frei) oder im <strong>CPU-Modus</strong> auf jedem modernen PC – auch mit AMD- oder Intel-Grafik (für kurze Projekte bis etwa 10 Minuten Audio, 12 GB frei). Die Einrichtung erkennt automatisch, welcher Modus passt.</p></details>
-  <details><summary>Darf ich die Stimmen kommerziell nutzen?</summary><p>Ja. Audio aus den mitgelieferten Stimmen darfst du für monetarisierte Videos, Podcasts, Hörbücher, Werbung und Kundenprojekte nutzen. Alle Stimmen sind künstlich entworfen, keine ist der Klon einer realen Person.</p></details>
-  <details><summary>Wie schnell ist TonFluss?</summary><p>Mit NVIDIA-Grafikkarte rechnet TonFluss auf der Karte; eine Minute Audio braucht je nach Stimme wenige Minuten Rechenzeit, lange Projekte laufen am besten über Nacht. Im CPU-Modus rechnet der Prozessor: gemessen auf einem 8-Kern-Prozessor (Ryzen 7 5700X) rund 6–7 Minuten pro Minute Audio. Ideal für kurze Clips, Shorts und Intros.</p></details>
-  <details><summary>Brauche ich Internet?</summary><p>Für die Einrichtung brauchst du Internet (ca. 8 GB Download). TonFluss erstellt deine Voiceovers lokal auf deinem PC. Deine Texte und Audios bleiben bei dir.</p></details>
-  <details><summary>Kann ich meine eigene Stimme verwenden?</summary><p>Ja. Aus einer Aufnahme von 15 bis 30 Sekunden legst du deine eigene Stimme an – oder die einer Person, die es dir ausdrücklich erlaubt hat.</p></details>
-  <details><summary>Auf wie vielen PCs darf ich TonFluss nutzen?</summary><p>Die Lizenz gilt für eine Person auf bis zu 3 eigenen PCs. Updates sind 12 Monate inklusive, die App läuft danach unbegrenzt weiter.</p></details>
-  <details><summary>Was, wenn es bei mir nicht läuft?</summary><p>Startet TonFluss auf deinem PC trotz erfüllter Anforderungen nicht, bekommst du innerhalb von 14 Tagen dein Geld zurück. Schreib uns einfach.</p></details>
-  </div>
-</div></section>
-
-<section class="final"><div class="wrap">
-  <div class="final-box rv">
-    <h2>Dein nächstes Hörbuch <span class="acc">vertont sich heute Nacht.</span></h2>
-    <p class="lead">300+ Stimmen. Keine Zeichenlimits. Einmal zahlen.</p>
-    <a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">TonFluss kaufen – 89 €</a>
-  </div>
-</div></section>
-
-<footer><div class="wrap">
-  <div><div class="brand" style="margin-bottom:12px;color:var(--ink)"><img src="img/icon.png" alt="">TonFluss</div><p>Lokale KI-Sprachausgabe für Creator. KI-erzeugtes Audio wird automatisch gekennzeichnet.</p></div>
-  <div><h4>Impressum</h4><p>Jonathan Okorafor (Einzelunternehmer)<br>Münchener Straße 157<br>85051 Ingolstadt<br><a href="mailto:tonfluss@proton.me">tonfluss@proton.me</a></p></div>
-  <div><h4>Rechtliches</h4><p>Verkauf und Zahlungsabwicklung über Gumroad als Wiederverkäufer (Merchant of Record). Es gelten die Nutzungsbedingungen von TonFluss.</p></div>
-</div></footer>
-
-<div class="buybar" id="buybar"><span><b>TonFluss 1.0</b>89 € einmalig</span><a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">Kaufen</a></div>
-
-<script>
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PLAY='M8 5v14l11-7z', PAUSE='M6 5h4v14H6zm8 0h4v14h-4z';
-const HERO_SRC='audio/TonFluss_Maximilian.mp3';
-
-// Ein gemeinsamer Player für Startbereich und Hörproben
-const audio=new Audio(); audio.preload='none';
-let current=null, actx, analyser, buf;
-function ensureAnalyser(){
-  if(actx) return;
-  try{ actx=new (window.AudioContext||window.webkitAudioContext)(); const src=actx.createMediaElementSource(audio);
-    analyser=actx.createAnalyser(); analyser.fftSize=1024; src.connect(analyser); analyser.connect(actx.destination); buf=new Uint8Array(analyser.fftSize);
-  }catch(e){ analyser=null; }
-}
-function setIcon(b,on){ b.querySelector('path').setAttribute('d',on?PAUSE:PLAY); if(b.classList.contains('voice')) b.setAttribute('aria-pressed',String(on)); }
-function sync(){ document.querySelectorAll('.voice,#heroPlay').forEach(b=>setIcon(b,b===current&&!audio.paused&&!audio.ended)); }
-const status=document.getElementById('audio-status');
-async function toggle(btn,src){
-  status.textContent=''; ensureAnalyser(); if(actx&&actx.state==='suspended') actx.resume();
-  if(btn===current&&!audio.paused){ audio.pause(); return; }
-  if(btn!==current){ current?.style.removeProperty('--played'); current=btn; audio.src=src; }
-  try{ await audio.play(); }catch(err){ if(err.name!=='AbortError') status.textContent='Die Hörprobe konnte nicht geladen werden. Bitte versuche es erneut.'; }
-}
-['playing','pause','ended','error'].forEach(e=>audio.addEventListener(e,sync));
-const heroTime=document.getElementById('heroTime');
-audio.addEventListener('timeupdate',()=>{
-  if(!current||!isFinite(audio.duration)) return; const p=audio.currentTime/audio.duration;
-  if(current.classList.contains('voice')) current.style.setProperty('--played',(p*100)+'%');
-  if(current.id==='heroPlay'){ highlight(p); heroTime.textContent='0:'+String(Math.ceil(Math.max(0,audio.duration-audio.currentTime))).padStart(2,'0'); }
-});
-audio.addEventListener('ended',()=>{ current?.style.removeProperty('--played'); if(current?.id==='heroPlay'){ highlight(0); heroTime.textContent='0:09'; } });
-document.querySelector('.voice-groups').addEventListener('click',e=>{ const b=e.target.closest('.voice'); if(b) toggle(b,b.dataset.src); });
-document.getElementById('heroPlay').addEventListener('click',e=>toggle(e.currentTarget,HERO_SRC));
-
-// Mitlaufender Text der Hörprobe (wörtlich, was Maximilian spricht)
-const script=document.getElementById('script');
-'An diesem Abend ahnte noch niemand, dass ein einziger Anruf alles verändern würde. Auch Paul nicht, der gerade die Tür hinter sich schloss.'.split(' ').forEach(w=>{ const s=document.createElement('span'); s.className='w'; s.textContent=w+' '; script.appendChild(s); });
-const wEls=[...script.querySelectorAll('.w')];
-function highlight(p){ const n=Math.round(p*wEls.length*1.06); wEls.forEach((el,i)=>el.classList.toggle('on',i<n)); }
-
-// Wellenform: ruhig im Leerlauf, echt beim Abspielen
-(function(){
-  const c=document.getElementById('scope'), g=c.getContext('2d'); let t=0;
-  function size(){ c.width=c.clientWidth*devicePixelRatio; c.height=c.clientHeight*devicePixelRatio; } size(); addEventListener('resize',size);
-  function frame(){
-    const w=c.width,h=c.height; g.clearRect(0,0,w,h); t+=.02;
-    const live=analyser&&current?.id==='heroPlay'&&!audio.paused; if(live) analyser.getByteTimeDomainData(buf);
-    const bars=56, gap=w/bars;
-    for(let i=0;i<bars;i++){
-      let v; if(live){ let m=0; const st=buf.length/bars; for(let j=0;j<st;j++) m=Math.max(m,Math.abs(buf[(i*st+j)|0]-128)); v=Math.min(1,m/70+.05); }
-      else v=.08+.05*Math.sin(i*.35+t)*Math.sin(i*.11-t*.6)+.03;
-      const bh=Math.max(3*devicePixelRatio,v*h*.86);
-      g.fillStyle=live?'#3fd8f2':'rgba(159,177,207,.35)';
-      const x=i*gap+gap*.22, bw=gap*.56, y=(h-bh)/2; g.beginPath(); g.roundRect?g.roundRect(x,y,bw,bh,bw/2):g.rect(x,y,bw,bh); g.fill();
-    }
-    if(!reduce||live) requestAnimationFrame(frame);
-  }
-  frame(); audio.addEventListener('playing',()=>{ if(reduce) frame(); });
-})();
-
-// Sprach-Tabs
-const tabs=[...document.querySelectorAll('.tab')];
-function selectTab(t){ tabs.forEach(x=>{ const on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; document.getElementById(x.getAttribute('aria-controls')).hidden=!on; }); }
-tabs.forEach((t,i)=>{ t.addEventListener('click',()=>selectTab(t)); t.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length]; selectTab(n); n.focus(); } }); });
-
-// Navigation und mobile Kaufleiste
-const nav=document.getElementById('nav'), bar=document.getElementById('buybar'), hero=document.querySelector('.hero');
-addEventListener('scroll',()=>{ nav.classList.toggle('solid',scrollY>20); bar.classList.toggle('show',scrollY>hero.offsetHeight*.8&&scrollY<document.body.scrollHeight-innerHeight*1.5); },{passive:true});
-
-// Einblenden
-const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12,rootMargin:'0px 0px -40px'});
-document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
-
-// Eine Nacht: Uhr und Schritte folgen dem Scrollen
-(function(){
-  if(reduce) return;
-  const track=document.getElementById('nightTrack'), beats=[...document.querySelectorAll('.beat')], steps=[...document.querySelectorAll('#steps li')];
-  const clock=document.getElementById('clock'), sub=document.getElementById('clockSub'); let last=-1;
-  function upd(){
-    const r=track.getBoundingClientRect(), p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
-    const m=(22*60+p*9*60)%(1440); clock.textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60/10)*10).padStart(2,'0');
-    const idx=Math.min(beats.length-1,Math.floor(p*beats.length*.999));
-    if(idx!==last){ beats.forEach((b,i)=>b.classList.toggle('on',i===idx)); steps.forEach((s,i)=>{ s.classList.toggle('on',i===idx); s.classList.toggle('done',i<idx); }); sub.textContent=beats[idx].dataset.s; last=idx; }
-  }
-  addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true}); upd();
-})();
-</script>
-<script src="https://gumroad.com/js/gumroad.js"></script>
-</body>
-</html>
+<div class="strip"><div class="w"><div><b>300+</b><span>Stimmen DE &amp; EN</span></div><div><b>10 h+</b><span>pro Lauf am Stück</span></div><div><b>0 €</b><span>pro Minute Audio</span></div><div><b>100 %</b><span>lokal auf deinem PC</span></div></div></div>
+<section id="stimmen"><div class="w"><div class="sh rv"><h2>Die Sprecher-Kartei</h2><p>26 Stimmen zum Reinhören – unbearbeitete Ausgaben direkt aus TonFluss.</p></div><div class="tabs" role="tablist" aria-label="Sprache"><button role="tab" id="vt1" aria-controls="vde" aria-selected="true">Deutsch <span>13</span></button><button role="tab" id="vt2" aria-controls="ven" aria-selected="false" tabindex="-1">Englisch <span>13</span></button></div><div class="vg" id="vde" role="tabpanel" aria-labelledby="vt1"><button type="button" class="v" data-src="audio/TonFluss_Maximilian.mp3" aria-pressed="false" aria-label="Maximilian anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Maximilian</span><span class="wv" data-seed="Maximilian" data-bars="20" aria-hidden="true"></span><time>0:09</time></button><button type="button" class="v" data-src="audio/TonFluss_Elisabet.mp3" aria-pressed="false" aria-label="Elisabeth anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Elisabeth</span><span class="wv" data-seed="Elisabeth" data-bars="20" aria-hidden="true"></span><time>0:06</time></button><button type="button" class="v" data-src="audio/TonFluss_Leonhard.mp3" aria-pressed="false" aria-label="Leonhard anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Leonhard</span><span class="wv" data-seed="Leonhard" data-bars="20" aria-hidden="true"></span><time>0:08</time></button><button type="button" class="v" data-src="audio/TonFluss_Mia.mp3" aria-pressed="false" aria-label="Mia anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Mia</span><span class="wv" data-seed="Mia" data-bars="20" aria-hidden="true"></span><time>0:09</time></button><button type="button" class="v" data-src="audio/TonFluss_Buddha_Fest.mp3" aria-pressed="false" aria-label="Martin anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Martin</span><span class="wv" data-seed="Martin" data-bars="20" aria-hidden="true"></span><time>0:08</time></button><button type="button" class="v" data-src="audio/TonFluss_Erzaehler_Orion.mp3" aria-pressed="false" aria-label="Jonas anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Jonas</span><span class="wv" data-seed="Jonas" data-bars="20" aria-hidden="true"></span><time>0:08</time></button><button type="button" class="v" data-src="audio/TonFluss_Konrad.mp3" aria-pressed="false" aria-label="Konrad anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Konrad</span><span class="wv" data-seed="Konrad" data-bars="20" aria-hidden="true"></span><time>0:10</time></button><button type="button" class="v" data-src="audio/TonFluss_Felix.mp3" aria-pressed="false" aria-label="Felix anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Felix</span><span class="wv" data-seed="Felix" data-bars="20" aria-hidden="true"></span><time>0:09</time></button><button type="button" class="v" data-src="audio/TonFluss_Gregor.mp3" aria-pressed="false" aria-label="Gregor anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Gregor</span><span class="wv" data-seed="Gregor" data-bars="20" aria-hidden="true"></span><time>0:10</time></button><button type="button" class="v" data-src="audio/TonFluss_Stefan.mp3" aria-pressed="false" aria-label="Stefan anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Stefan</span><span class="wv" data-seed="Stefan" data-bars="20" aria-hidden="true"></span><time>0:10</time></button><button type="button" class="v" data-src="audio/TonFluss_Amira.mp3" aria-pressed="false" aria-label="Amira anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Amira</span><span class="wv" data-seed="Amira" data-bars="20" aria-hidden="true"></span><time>0:12</time></button><button type="button" class="v" data-src="audio/TonFluss_Emil.mp3" aria-pressed="false" aria-label="Emil anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Emil<small>Kind</small></span><span class="wv" data-seed="Emil" data-bars="20" aria-hidden="true"></span><time>0:06</time></button><button type="button" class="v" data-src="audio/TonFluss_Anna.mp3" aria-pressed="false" aria-label="Anna anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Anna<small>Kind</small></span><span class="wv" data-seed="Anna" data-bars="20" aria-hidden="true"></span><time>0:08</time></button></div><div class="vg" id="ven" role="tabpanel" aria-labelledby="vt2" hidden><button type="button" class="v" data-src="audio/TonFluss_Mia_Rose.mp3" aria-pressed="false" aria-label="Rose anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Rose</span><span class="wv" data-seed="Rose" data-bars="20" aria-hidden="true"></span><time>0:09</time></button><button type="button" class="v" data-src="audio/TonFluss_Rachel.mp3" aria-pressed="false" aria-label="Rachel anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Rachel</span><span class="wv" data-seed="Rachel" data-bars="20" aria-hidden="true"></span><time>0:08</time></button><button type="button" class="v" data-src="audio/TonFluss_Ryan.mp3" aria-pressed="false" aria-label="Ryan anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Ryan</span><span class="wv" data-seed="Ryan" data-bars="20" aria-hidden="true"></span><time>0:07</time></button><button type="button" class="v" data-src="audio/TonFluss_Julian.mp3" aria-pressed="false" aria-label="Julian anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Julian</span><span class="wv" data-seed="Julian" data-bars="20" aria-hidden="true"></span><time>0:08</time></button><button type="button" class="v" data-src="audio/TonFluss_Gabriel.mp3" aria-pressed="false" aria-label="Gabriel anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Gabriel</span><span class="wv" data-seed="Gabriel" data-bars="20" aria-hidden="true"></span><time>0:09</time></button><button type="button" class="v" data-src="audio/TonFluss_Victoria.mp3" aria-pressed="false" aria-label="Victoria anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Victoria</span><span class="wv" data-seed="Victoria" data-bars="20" aria-hidden="true"></span><time>0:06</time></button><button type="button" class="v" data-src="audio/TonFluss_Conrad.mp3" aria-pressed="false" aria-label="Conrad anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Conrad</span><span class="wv" data-seed="Conrad" data-bars="20" aria-hidden="true"></span><time>0:08</time></button><button type="button" class="v" data-src="audio/TonFluss_Elias.mp3" aria-pressed="false" aria-label="Elias anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Elias</span><span class="wv" data-seed="Elias" data-bars="20" aria-hidden="true"></span><time>0:10</time></button><button type="button" class="v" data-src="audio/TonFluss_Simon.mp3" aria-pressed="false" aria-label="Simon anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Simon</span><span class="wv" data-seed="Simon" data-bars="20" aria-hidden="true"></span><time>0:08</time></button><button type="button" class="v" data-src="audio/TonFluss_Tabitha.mp3" aria-pressed="false" aria-label="Tabitha anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Tabitha</span><span class="wv" data-seed="Tabitha" data-bars="20" aria-hidden="true"></span><time>0:07</time></button><button type="button" class="v" data-src="audio/TonFluss_Ben.mp3" aria-pressed="false" aria-label="Ben anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Ben</span><span class="wv" data-seed="Ben" data-bars="20" aria-hidden="true"></span><time>0:08</time></button><button type="button" class="v" data-src="audio/TonFluss_Little_Samuel.mp3" aria-pressed="false" aria-label="Samuel anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Samuel<small>Kind</small></span><span class="wv" data-seed="Samuel" data-bars="20" aria-hidden="true"></span><time>0:06</time></button><button type="button" class="v" data-src="audio/TonFluss_Lily.mp3" aria-pressed="false" aria-label="Lily anhören"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vn">Lily<small>Kind</small></span><span class="wv" data-seed="Lily" data-bars="20" aria-hidden="true"></span><time>0:06</time></button></div><p id="audio-status" role="status"></p></div></section>
+<section style="background:var(--paper);border-block:1px solid var(--line)" id="app"><div class="w app"><div class="rv"><h2 style="font-size:clamp(32px,4vw,46px)">So einfach geht's</h2>
+<ol><li><div><b>Text einfügen</b><span>Skript hineinkopieren oder als Textdatei laden. Markierungen für Stimmung und Pausen per Klick.</span></div></li><li><div><b>Stimme wählen</b><span>300+ Stimmen anhören, eine auswählen, kurze Vorschau prüfen.</span></div></li><li><div><b>Starten – fertig</b><span>Lauf starten oder einreihen. TonFluss prüft jeden Abschnitt und liefert WAV plus Untertitel.</span></div></li></ol></div>
+<div class="shot rv"><img src="img/app-neues-voiceover.webp" width="1920" height="1200" alt="TonFluss-Fenster „Neues Voiceover“"></div></div></section>
+<section><div class="w"><div class="sh rv"><h2>Gebaut für lange Projekte</h2></div><div class="feats"><div class="f rv"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><h3>Bis 10 Stunden am Stück</h3><p>Ganze Hörbücher in einem Lauf – mit Restzeit und Fortsetzen nach jedem Abbruch.</p></div><div class="f rv"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M4 6h16M4 12h16M4 18h10"/></svg><h3>Warteschlange</h3><p>Mehrere Projekte einreihen, abends starten, morgens ist alles vertont.</p></div><div class="f rv"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/></svg><h3>Emotionen per Klick</h3><p>Ruhig, staunend, geheimnisvoll – die Stimmung folgt deinem Text, Satz für Satz.</p></div><div class="f rv"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-3.5 3.5-5 6-5s5 1.5 6 5M14 15.3c.6-.2 1.3-.3 2-.3 2.5 0 5 1.5 6 5"/></svg><h3>Mehrere Sprecher</h3><p>Jede Figur bekommt ihre eigene Stimme – Dialoge und Hörspiele in einer Datei.</p></div><div class="f rv"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Selbstprüfung</h3><p>Jeder Abschnitt wird gegengehört. Verschluckte Wörter werden neu erzeugt.</p></div><div class="f rv"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg><h3>Fertig für den Schnitt</h3><p>WAV, FLAC, MP3 auf YouTube-Lautheit, dazu Untertitel als SRT und VTT.</p></div></div></div></section>
+<section class="navy"><div class="w"><div class="sh rv"><h2>Bevor du kaufst</h2><p>Die drei Fragen, die uns am häufigsten gestellt werden.</p></div><div class="qa"><div class="q rv"><h3>Läuft das auf meinem PC?</h3><p>Windows 10/11 (64 Bit), 16 GB RAM. Mit NVIDIA-Grafikkarte ab 8 GB für lange Projekte – oder im CPU-Modus auf jedem modernen PC für kurze Clips. Die Einrichtung erkennt das automatisch.</p></div><div class="q rv"><h3>Darf ich das kommerziell nutzen?</h3><p>Ja – für monetarisierte Videos, Podcasts, Hörbücher, Werbung und Kundenprojekte. Alle Stimmen sind künstlich entworfen, keine ist der Klon einer realen Person.</p></div><div class="q rv"><h3>Und wenn es nicht startet?</h3><p>Dann bekommst du innerhalb von 14 Tagen dein Geld zurück, wenn TonFluss trotz erfüllter Anforderungen nicht läuft. Eine kurze Mail genügt.</p></div></div></div></section>
+<section id="preis"><div class="w pw"><div class="rv"><div class="sh"><h2>Einmal zahlen statt pro Zeichen</h2><p>Cloud-Dienste rechnen nach Zeichen ab – bei langen Projekten wird das teuer.</p></div><table><tbody><tr><td>Kosten</td><td>einmalig 89 €</td><td>monatlich, nach Zeichen</td></tr><tr><td>10 Stunden Audio</td><td>inklusive</td><td>oft nur in teuren Stufen</td></tr><tr><td>Lange Texte am Stück</td><td>ja, mit Fortsetzen</td><td>meist in Teilen</td></tr><tr><td>Deine Texte</td><td>bleiben auf deinem PC</td><td>werden hochgeladen</td></tr><tr><td>Kommerzielle Nutzung</td><td>inklusive</td><td>je nach Tarif</td></tr></tbody></table></div>
+<div class="price rv"><div class="amt">89 €<small> einmalig</small></div><p class="fine">inkl. 19 % MwSt. · kein Abo</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true" class="ck"><path d="M5 12l5 5L20 7"/></svg>300+ KI-Stimmen, kommerziell nutzbar</li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="ck"><path d="M5 12l5 5L20 7"/></svg>Texte bis 10 Stunden und mehr</li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="ck"><path d="M5 12l5 5L20 7"/></svg>Warteschlange & Mehrsprecher</li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="ck"><path d="M5 12l5 5L20 7"/></svg>Emotions-Tags & Selbstprüfung</li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="ck"><path d="M5 12l5 5L20 7"/></svg>WAV, FLAC, MP3 + Untertitel</li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="ck"><path d="M5 12l5 5L20 7"/></svg>Bis 3 eigene PCs, 12 Monate Updates</li></ul><a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">Weiter zum sicheren Checkout</a><p class="fine">Gumroad · Karte, PayPal, Apple Pay · 14 Tage Geld zurück</p></div></div></section>
+<section id="faq" style="padding-top:20px"><div class="w"><div class="sh rv"><h2>Häufige Fragen</h2></div><div class="faq"><details><summary>Welche Hardware brauche ich?</summary><p>Windows 10 oder 11 (64 Bit) und 16 GB Arbeitsspeicher. Mit einer NVIDIA-Grafikkarte ab 8 GB (empfohlen, 20 GB frei) oder im CPU-Modus auf jedem modernen PC, auch mit AMD- oder Intel-Grafik (für kurze Projekte bis etwa 10 Minuten Audio, 12 GB frei).</p></details><details><summary>Darf ich die Stimmen kommerziell nutzen?</summary><p>Ja. Audio aus den mitgelieferten Stimmen darfst du für monetarisierte Videos, Podcasts, Hörbücher, Werbung und Kundenprojekte nutzen.</p></details><details><summary>Wie schnell ist TonFluss?</summary><p>Mit NVIDIA-Grafikkarte rechnet TonFluss auf der Karte; lange Projekte laufen am besten über Nacht. Im CPU-Modus braucht ein 8-Kern-Prozessor rund 6–7 Minuten pro Minute Audio.</p></details><details><summary>Brauche ich Internet?</summary><p>Nur für die Einrichtung (ca. 8 GB Download). Danach entstehen deine Voiceovers lokal; Texte und Audios bleiben bei dir.</p></details><details><summary>Kann ich meine eigene Stimme verwenden?</summary><p>Ja. Aus einer Aufnahme von 15 bis 30 Sekunden legst du deine eigene Stimme an – oder die einer Person, die es dir ausdrücklich erlaubt hat.</p></details><details><summary>Auf wie vielen PCs darf ich TonFluss nutzen?</summary><p>Eine Person auf bis zu 3 eigenen PCs. Updates sind 12 Monate inklusive, die App läuft danach unbegrenzt weiter.</p></details><details><summary>Was, wenn es bei mir nicht läuft?</summary><p>Startet TonFluss trotz erfüllter Anforderungen nicht, bekommst du innerhalb von 14 Tagen dein Geld zurück.</p></details></div></div></section>
+<section class="end"><div class="w rv"><h2>Dein nächstes Hörbuch<br>vertont sich heute Nacht.</h2><a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">TonFluss kaufen – 89 €</a></div></section>
+<footer><div class="w"><div><b class="fb">TonFluss</b><p>Lokale KI-Sprachausgabe für Creator. KI-erzeugtes Audio wird automatisch gekennzeichnet.</p></div>
+<div><h4>Impressum</h4><p>Jonathan Okorafor (Einzelunternehmer)<br>Münchener Straße 157<br>85051 Ingolstadt<br><a href="mailto:tonfluss@proton.me">tonfluss@proton.me</a></p></div>
+<div><h4>Rechtliches</h4><p>Verkauf und Zahlungsabwicklung über Gumroad als Wiederverkäufer (Merchant of Record). Es gelten die Nutzungsbedingungen von TonFluss.</p></div></div></footer>
+<div id="buybar"><span><b>TonFluss 1.0</b> 89 € einmalig</span><a class="btn pri" data-gumroad-overlay-checkout="true" href="https://tonfluss.gumroad.com/l/tonfluss?wanted=true">Kaufen</a></div>
+<script src="site.js"></script><script src="https://gumroad.com/js/gumroad.js"></script>
+</body></html>
