@@ -1,0 +1,7 @@
+Aussprache-Spickzettel für KI-Stimmen (gilt für die meisten Programme)
+
+1. Abkürzungen ausschreiben:   z. B. -> zum Beispiel   |  usw. -> und so weiter
+2. Jahreszahlen ausschreiben, wenn sie falsch klingen:   1912 -> neunzehnhundertzwölf
+3. Einheiten ausschreiben:     km/h -> Kilometer pro Stunde
+4. Fremde Namen als GANZES Wort umschreiben, nicht in Silben zerlegen:   Qwen -> Tschwen
+5. Erst einen Testsatz anhören, dann den langen Lauf starten.

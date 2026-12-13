@@ -1,0 +1,9 @@
+[ruhig] Als [Name] die Tür öffnete, war es bereits dunkel.
+[neutral] Auf dem Tisch lag ein Brief.
+
+[leise] „Das kann nicht sein“, flüsterte [er/sie].
+[pause=1.5]
+
++++++
+
+[ruhig] Kapitel [Nummer]. [Titel].

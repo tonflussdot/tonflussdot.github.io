@@ -1,0 +1,10 @@
+[dramatisch] Niemand hat damit gerechnet.
+[pause=1.0]
+[ruhig] Am [Datum] passierte in [Ort] etwas, das bis heute Fragen aufwirft.
+[neutral] Die Fakten sind schnell erzählt: [Wer], [was], [wann].
+[pause=1.0]
+[geheimnisvoll] Doch ein Detail passt nicht dazu.
+
++++++
+
+[neutral] Schauen wir es uns genau an.

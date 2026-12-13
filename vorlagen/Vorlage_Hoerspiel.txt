@@ -1,0 +1,6 @@
+Erzähler: [ruhig] Mitternacht. Im Haus brennt nur noch ein Licht.
+Lea: Hast du das auch gehört?
+Jonas: [leise] Ja. Es kam von oben.
+[pause=1.0]
+Lea: [ängstlich] Gehen wir nachsehen?
+Jonas: [entschlossen] Bleib dicht hinter mir.
